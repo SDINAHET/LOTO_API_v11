@@ -32,3 +32,7 @@ Avant correction : 182 tests, 180 réussis et 2 erreurs Docker API 1.32 < 1.40. 
 - [CI 11.0.5](https://github.com/SDINAHET/LOTO_API_v11/actions/runs/52566760121) : Chromium installé sur Ubuntu 24.04 ; 14/18 Playwright. Les quatre échecs concernent la fixture 06/01/2024 : après insertion reconnue par MongoDB, le scraper initial appelle deleteAll et recharge les données FDJ ; GET /api/historique/last6 renvoie donc les tirages de décembre 2026.
 - La planification est désormais conditionnelle, true par défaut. CI principale et docker-compose.ci.yml fixent APP_SCHEDULING_ENABLED=false. Pas de modification des routes, assertions ou données de production. Deux tests de configuration vérifient le paramètre, et une vérification HTTP confirme la fixture avant les tests navigateur.
 - Exécution réelle à confirmer sur GitHub Actions.
+
+
+## 11.0.7 : test conditionnel indépendant du runner
+Le test de configuration utilise un contexte minimal sans les sources système/environnement : le cas défaut actif et le cas explicitement désactivé sont ainsi testés de façon reproductible malgré APP_SCHEDULING_ENABLED=false dans la CI.

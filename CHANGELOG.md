@@ -65,3 +65,7 @@ All notable changes to this project will be documented in this file.
 - APP_SCHEDULING_ENABLED=false uniquement dans la CI principale et son override Docker Compose ; les services restent disponibles pour les appels directs et leurs tests.
 - Deux tests unitaires vérifient activation par défaut et désactivation explicite ; contrôle HTTP avec jq avant Playwright pour valider la fixture.
 - Tests existants conservés, nouvelle CI à confirmer.
+
+## 11.0.7 – Test du comportement par défaut (29/12/2026)
+- Le test de configuration isolé n'hérite pas de APP_SCHEDULING_ENABLED=false du runner : vérification réelle du défaut production (true) et du paramètre false explicite.
+- Aucun changement des contrôleurs ni des tests navigateur. CI à confirmer.
