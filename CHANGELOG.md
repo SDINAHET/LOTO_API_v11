@@ -39,3 +39,9 @@ All notable changes to this project will be documented in this file.
 
 ## 11.0.2 — correction CI
 - Correction CI : Testcontainers 1.21.4 (Docker API moderne), retrait du transport docker-java 3.3.6 forcé, YAML Matrix corrigé, audits exploratoires manuels, schéma de base CI isolé et exécution réelle de Maven verify. Tests locaux XML/YAML validés ; résultat CI encore en attente.
+
+## 11.0.3 – Tests navigateur reproductibles (29/12/2026)
+- Le build Maven et les 182 tests de 11.0.2 sont validés sur GitHub Actions.
+- Jeu de données synthétique injecté uniquement dans la base MongoDB éphémère de la CI ; tests HTTP réels, sans simulation du backend.
+- Playwright : sélecteurs stables, attente des résultats réels, ouverture de la carte à la demande, vérification du consentement cookies et route API publique.
+- Syntaxe JS/YAML validée ; exécution complète GitHub Actions à confirmer.

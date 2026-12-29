@@ -1,12 +1,13 @@
 {
-  "version": "11.0.2",
+  "version": "11.0.3",
   "channel": "stable",
   "releaseDate": "2026-12-29",
-  "base": "11.0.1",
+  "base": "11.0.2",
   "changes": [
     "Configuration publique .env sans secrets",
     "Configuration VPS privée séparée",
     "Journal de versions permanent",
-    "Correction compatibilité Docker/Testcontainers et validation CI réelle"
+    "Correction compatibilité Docker/Testcontainers et validation CI réelle",
+    "Playwright : données synthétiques en base CI, tests adaptés aux deux interfaces"
   ]
 }

@@ -10,6 +10,8 @@ Ce fichier accompagne chaque changement. Le numéro dans VERSION et la version p
 
 | 11.0.2 | main | 29/12/2026 | Correction CI : Testcontainers 1.21.4 (Docker API moderne), retrait du transport docker-java 3.3.6 forcé, YAML Matrix corrigé, audits exploratoires manuels, schéma de base CI isolé et exécution réelle de Maven verify. Tests locaux XML/YAML validés ; résultat CI encore en attente. |
 
+| 11.0.3 | main | 29/12/2026 | Fixtures MongoDB uniquement CI ; tests Playwright et route API actualisés | 11.0.2 : 182 tests Maven réussis ; JS/YAML valides ; E2E à confirmer |
+
 ## Politique de versions
 - main : versions de référence à tester avant déploiement.
 - feat/* : travaux et essais, ne jamais les fusionner automatiquement vers main.

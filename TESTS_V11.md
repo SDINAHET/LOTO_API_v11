@@ -7,3 +7,9 @@
 
 ## 11.0.2 : diagnostic GitHub Actions
 Avant correction : 182 tests, 180 réussis et 2 erreurs Docker API 1.32 < 1.40. Les quatre tests SeoV11Test passent. Correction CI : Testcontainers 1.21.4 (Docker API moderne), retrait du transport docker-java 3.3.6 forcé, YAML Matrix corrigé, audits exploratoires manuels, schéma de base CI isolé et exécution réelle de Maven verify. Tests locaux XML/YAML validés ; résultat CI encore en attente.
+
+
+## 11.0.3 : validation navigateur
+- GitHub Actions 11.0.2 : [Maven Build + Unit Tests](https://github.com/SDINAHET/LOTO_API_v11/actions/runs/52544590428) réussis ; 182 tests, 0 échec, 0 erreur, 0 ignoré.
+- Les tests UI attendent désormais les cartes, numéros et liens du tirage synthétique (MongoDB CI), les statistiques et l'ouverture explicite de la carte sur feat. Vérification réelle de GET /api/historique/last6.
+- Node.js --check et YAML : OK. Exécution de cette nouvelle suite et intégration à confirmer avant production.

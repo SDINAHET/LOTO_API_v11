@@ -348,6 +348,11 @@ jobs:
           docker compose logs --no-color backend
           exit 1
 
+      - name: Seed synthetic browser-test data in CI MongoDB
+        run: |
+          test "$GITHUB_ACTIONS" = true
+          docker compose exec -T mongodb mongosh -u mongo -p mongo --authenticationDatabase admin lotodb < scripts/ci-seed-mongo.js
+
       - name: 🌐 Start frontend static
         run: |
           python3 -m http.server 5500 --directory src/main/resources/static &

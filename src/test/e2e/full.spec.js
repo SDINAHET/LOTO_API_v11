@@ -1,483 +1,8 @@
-
-// // // import { test, expect } from '@playwright/test';
-// // // import AxeBuilder from '@axe-core/playwright';
-
-// // // const BASE_URL = 'http://localhost:5500';
-
-// // // test.describe('Loto Tracker - Tests complets', () => {
-
-// // //   test('Page se charge correctement (SEO + structure)', async ({ page }) => {
-// // //     await page.goto(BASE_URL);
-
-// // //     await expect(page).toHaveTitle(/Loto Tracker/);
-
-// // //     const description = await page.locator('meta[name="description"]').getAttribute('content');
-// // //     expect(description).toContain('Loto');
-
-// // //     await expect(page.locator('h1')).toBeVisible();
-// // //     await expect(page.locator('main')).toBeVisible();
-// // //   });
-
-// // //   test('Aucun crash JS', async ({ page }) => {
-// // //     const errors = [];
-
-// // //     page.on('pageerror', err => errors.push(err.message));
-
-// // //     await page.goto(BASE_URL);
-
-// // //     expect(errors).toEqual([]);
-// // //   });
-
-// // //   test('Countdown fonctionne', async ({ page }) => {
-// // //     await page.goto(BASE_URL);
-
-// // //     await page.waitForFunction(() => {
-// // //       const el = document.querySelector('#countdown');
-// // //       return el && !el.textContent.includes('--');
-// // //     });
-
-// // //     const text = await page.locator('#countdown').textContent();
-
-// // //     expect(text).not.toContain('--');
-// // //   });
-
-// // //   test('Les tirages sont affichés (#last20)', async ({ page }) => {
-// // //     await page.goto(BASE_URL);
-
-// // //     await page.waitForSelector('#last20');
-
-// // //     const cards = await page.locator('#last20 div').count();
-
-// // //     expect(cards).toBeGreaterThan(0);
-// // //   });
-
-// // //   test('Recherche de tirage fonctionne', async ({ page }) => {
-// // //     await page.goto(BASE_URL);
-
-// // //     await page.fill('#startDate', '2024-01-01');
-// // //     await page.fill('#endDate', '2024-12-31');
-
-// // //     await page.getByText('Rechercher').click();
-
-// // //     await page.waitForSelector('#searchResults');
-
-// // //     const results = await page.locator('#searchResults div').count();
-
-// // //     expect(results).toBeGreaterThan(0);
-// // //   });
-
-// // //   test('Bouton stats ouvre le modal', async ({ page }) => {
-// // //     await page.goto(BASE_URL);
-
-// // //     await page.getByRole('button', { name: /stats/i }).click();
-
-// // //     await expect(page.locator('#predictionModal.show')).toBeVisible();
-// // //   });
-
-// // //   test('Carte Leaflet s’affiche', async ({ page }) => {
-// // //     await page.goto(BASE_URL);
-
-// // //     await page.waitForSelector('#map');
-
-// // //     await expect(page.locator('.leaflet-container')).toBeVisible();
-// // //   });
-
-// // //   test('Bouton localisation visible', async ({ page }) => {
-// // //     await page.goto(BASE_URL);
-
-// // //     await expect(page.locator('#locateBtn')).toBeVisible();
-// // //   });
-
-// // //   test('Popup cookies fonctionne', async ({ page }) => {
-// // //     await page.goto(BASE_URL);
-
-// // //     const popup = page.locator('#cookie-popup');
-
-// // //     if (await popup.isVisible()) {
-// // //       await page.click('#accept-cookies');
-// // //       await expect(popup).toBeHidden();
-// // //     }
-// // //   });
-
-// // //   test('Accessibilité (pas d’erreurs critiques)', async ({ page }) => {
-// // //     await page.goto(BASE_URL);
-
-// // //     const results = await new AxeBuilder({ page }).analyze();
-
-// // //     const critical = results.violations.filter(v => v.impact === 'critical');
-
-// // //     expect(critical).toEqual([]);
-// // //   });
-
-// // //   test('Performance (chargement < 6s)', async ({ page }) => {
-// // //     const start = Date.now();
-
-// // //     await page.goto(BASE_URL);
-
-// // //     const duration = Date.now() - start;
-
-// // //     expect(duration).toBeLessThan(6000);
-// // //   });
-
-// // //   test('API backend répond', async ({ request }) => {
-// // //     const response = await request.get('http://localhost:8082/api/last');
-
-// // //     expect(response.status()).toBe(200);
-
-// // //     const data = await response.json();
-
-// // //     expect(data).toBeTruthy();
-// // //   });
-
-// // //   test('Résilience : API down', async ({ page }) => {
-// // //     await page.route('**/api/**', route => route.abort());
-
-// // //     await page.goto(BASE_URL);
-
-// // //     await expect(page.locator('body')).toBeVisible();
-// // //   });
-
-// // //   test('Responsive mobile', async ({ page }) => {
-// // //     await page.setViewportSize({ width: 375, height: 812 });
-
-// // //     await page.goto(BASE_URL);
-
-// // //     await expect(page.locator('main')).toBeVisible();
-// // //   });
-
-// // // });
-
-// // import { test, expect } from '@playwright/test';
-// // import AxeBuilder from '@axe-core/playwright';
-
-// // const BASE_URL = 'http://localhost:5500';
-
-// // test.describe('Loto Tracker - Tests complets', () => {
-
-// //   test('Page se charge correctement (SEO + structure)', async ({ page }) => {
-// //     await page.goto(BASE_URL);
-
-// //     await expect(page).toHaveTitle(/Loto Tracker/);
-
-// //     const description = await page.locator('meta[name="description"]').getAttribute('content');
-// //     expect(description).toContain('Loto');
-
-// //     await expect(page.locator('h1')).toBeVisible();
-// //     await expect(page.locator('main')).toBeVisible();
-// //   });
-
-// //   test('Aucun crash JS', async ({ page }) => {
-// //     const errors = [];
-// //     page.on('pageerror', err => errors.push(err.message));
-
-// //     await page.goto(BASE_URL);
-
-// //     expect(errors).toEqual([]);
-// //   });
-
-// //   test('Countdown fonctionne', async ({ page }) => {
-// //     await page.goto(BASE_URL);
-
-// //     await page.waitForFunction(() => {
-// //       const el = document.querySelector('#countdown');
-// //       return el && !el.textContent.includes('--');
-// //     });
-
-// //     const text = await page.locator('#countdown').textContent();
-// //     expect(text).not.toContain('--');
-// //   });
-
-// //   test('Les tirages sont affichés (#last20)', async ({ page }) => {
-// //     await page.goto(BASE_URL);
-
-// //     await page.waitForSelector('#last20');
-
-// //     const cards = await page.locator('#last20 div').count();
-// //     expect(cards).toBeGreaterThan(0);
-// //   });
-
-// //   test('Recherche de tirage fonctionne', async ({ page }) => {
-// //     await page.goto(BASE_URL);
-
-// //     await page.fill('#startDate', '2024-01-01');
-// //     await page.fill('#endDate', '2024-12-31');
-
-// //     // ✅ FIX strict mode
-// //     await page.getByRole('button', { name: /Rechercher/i }).click();
-
-// //     await page.waitForSelector('#searchResults');
-
-// //     const results = await page.locator('#searchResults div').count();
-// //     expect(results).toBeGreaterThan(0);
-// //   });
-
-// //   test('Bouton stats ouvre le modal', async ({ page }) => {
-// //     await page.goto(BASE_URL);
-
-// //     // ✅ FIX strict mode (bouton unique)
-// //     await page.getByRole('button', { name: 'Stats du prochain tirage' }).click();
-
-// //     await expect(page.locator('#predictionModal')).toBeVisible();
-// //   });
-
-// //   test('Carte Leaflet s’affiche', async ({ page }) => {
-// //     await page.goto(BASE_URL);
-
-// //     await page.waitForSelector('#map');
-
-// //     await expect(page.locator('.leaflet-container')).toBeVisible();
-// //   });
-
-// //   test('Bouton localisation visible', async ({ page }) => {
-// //     await page.goto(BASE_URL);
-
-// //     await expect(page.locator('#locateBtn')).toBeVisible();
-// //   });
-
-// //   test('Popup cookies fonctionne', async ({ page }) => {
-// //     await page.goto(BASE_URL);
-
-// //     const popup = page.locator('#cookie-popup');
-
-// //     if (await popup.isVisible()) {
-// //       await page.click('#accept-cookies');
-// //       await expect(popup).toBeHidden();
-// //     }
-// //   });
-
-// //   test('Accessibilité (pas d’erreurs critiques)', async ({ page }) => {
-// //     await page.goto(BASE_URL);
-
-// //     const results = await new AxeBuilder({ page }).analyze();
-
-// //     const critical = results.violations.filter(v => v.impact === 'critical');
-
-// //     expect(critical).toEqual([]);
-// //   });
-
-// //   test('Performance (chargement < 6s)', async ({ page }) => {
-// //     const start = Date.now();
-
-// //     await page.goto(BASE_URL);
-
-// //     const duration = Date.now() - start;
-
-// //     expect(duration).toBeLessThan(6000);
-// //   });
-
-// //   test('API backend répond', async ({ request }) => {
-// //     const response = await request.get('http://localhost:8082/api/last');
-
-// //     // ✅ FIX JWT / sécurité
-// //     expect([200, 401]).toContain(response.status());
-
-// //     if (response.status() === 200) {
-// //       const data = await response.json();
-// //       expect(data).toBeTruthy();
-// //     }
-// //   });
-
-// //   test('Résilience : API down', async ({ page }) => {
-// //     await page.route('**/api/**', route => route.abort());
-
-// //     await page.goto(BASE_URL);
-
-// //     await expect(page.locator('body')).toBeVisible();
-// //   });
-
-// //   test('Responsive mobile', async ({ page }) => {
-// //     await page.setViewportSize({ width: 375, height: 812 });
-
-// //     await page.goto(BASE_URL);
-
-// //     await expect(page.locator('main')).toBeVisible();
-// //   });
-
-// // });
-
-// import { test, expect } from '@playwright/test';
-// import AxeBuilder from '@axe-core/playwright';
-
-// const BASE_URL = 'http://localhost:5500';
-
-// // 🔥 Helper global anti-flaky
-// async function acceptCookies(page) {
-//   const popup = page.locator('#cookie-popup');
-
-//   if (await popup.isVisible()) {
-//     await page.click('#accept-cookies');
-//     await expect(popup).toBeHidden();
-//   }
-// }
-
-// test.describe('Loto Tracker - Tests complets', () => {
-
-//   test('Page se charge correctement (SEO + structure)', async ({ page }) => {
-//     await page.goto(BASE_URL);
-//     await acceptCookies(page);
-
-//     await expect(page).toHaveTitle(/Loto Tracker/);
-
-//     const description = await page.locator('meta[name="description"]').getAttribute('content');
-//     expect(description).toContain('Loto');
-
-//     await expect(page.locator('h1')).toBeVisible();
-//     await expect(page.locator('main')).toBeVisible();
-//   });
-
-//   test('Aucun crash JS', async ({ page }) => {
-//     const errors = [];
-//     page.on('pageerror', err => errors.push(err.message));
-
-//     await page.goto(BASE_URL);
-//     await acceptCookies(page);
-
-//     expect(errors).toEqual([]);
-//   });
-
-//   test('Countdown fonctionne', async ({ page }) => {
-//     await page.goto(BASE_URL);
-//     await acceptCookies(page);
-
-//     await page.waitForFunction(() => {
-//       const el = document.querySelector('#countdown');
-//       return el && !el.textContent.includes('--');
-//     }, { timeout: 10000 });
-
-//     const text = await page.locator('#countdown').textContent();
-//     expect(text).not.toContain('--');
-//   });
-
-//   test('Les tirages sont affichés (#last20)', async ({ page }) => {
-//     await page.goto(BASE_URL);
-//     await acceptCookies(page);
-
-//     await page.waitForSelector('#last20');
-
-//     const cards = await page.locator('#last20 div').count();
-//     expect(cards).toBeGreaterThan(0);
-//   });
-
-//   test('Recherche de tirage fonctionne', async ({ page }) => {
-//     await page.goto(BASE_URL);
-//     await acceptCookies(page);
-
-//     await page.fill('#startDate', '2024-01-01');
-//     await page.fill('#endDate', '2024-12-31');
-
-//     await page.getByRole('button', { name: /Rechercher/i }).click();
-
-//     await page.waitForSelector('#searchResults');
-
-//     const results = await page.locator('#searchResults div').count();
-//     expect(results).toBeGreaterThan(0);
-//   });
-
-//   test('Bouton stats ouvre le modal', async ({ page }) => {
-//     await page.goto(BASE_URL);
-//     await acceptCookies(page);
-
-//     await page.getByRole('button', { name: 'Stats du prochain tirage' }).click();
-
-//     await expect(page.locator('#predictionModal')).toBeVisible();
-//   });
-
-//   test('Carte Leaflet s’affiche', async ({ page }) => {
-//     await page.goto(BASE_URL);
-//     await acceptCookies(page);
-
-//     await page.waitForSelector('#map');
-
-//     await expect(page.locator('.leaflet-container')).toBeVisible();
-//   });
-
-//   test('Bouton localisation visible', async ({ page }) => {
-//     await page.goto(BASE_URL);
-//     await acceptCookies(page);
-
-//     await expect(page.locator('#locateBtn')).toBeVisible();
-//   });
-
-//   test('Popup cookies fonctionne', async ({ page }) => {
-//     await page.goto(BASE_URL);
-
-//     const popup = page.locator('#cookie-popup');
-
-//     if (await popup.isVisible()) {
-//       await page.click('#accept-cookies');
-//       await expect(popup).toBeHidden();
-//     }
-//   });
-
-//   test('Accessibilité (pas d’erreurs critiques)', async ({ page }) => {
-//     await page.goto(BASE_URL);
-//     await acceptCookies(page);
-
-//     const results = await new AxeBuilder({ page }).analyze();
-
-//     const critical = results.violations.filter(v => v.impact === 'critical');
-
-//     expect(critical).toEqual([]);
-//   });
-
-//   test('Performance (chargement < 6s)', async ({ page }) => {
-//     const start = Date.now();
-
-//     await page.goto(BASE_URL);
-//     await acceptCookies(page);
-
-//     const duration = Date.now() - start;
-
-//     expect(duration).toBeLessThan(6000);
-//   });
-
-//   test('API backend répond', async ({ request }) => {
-//     const response = await request.get('http://localhost:8082/api/last');
-
-//     // 🔐 compatible JWT / sécurité
-//     expect([200, 401]).toContain(response.status());
-
-//     if (response.status() === 200) {
-//       const data = await response.json();
-//       expect(data).toBeTruthy();
-//     }
-//   });
-
-//   test('Résilience : API down', async ({ page }) => {
-//     await page.route('**/api/**', route => route.abort());
-
-//     await page.goto(BASE_URL);
-//     await acceptCookies(page);
-
-//     await expect(page.locator('body')).toBeVisible();
-//   });
-
-//   test('Responsive mobile', async ({ page }) => {
-//     await page.setViewportSize({ width: 375, height: 812 });
-
-//     await page.goto(BASE_URL);
-//     await acceptCookies(page);
-
-//     await expect(page.locator('main')).toBeVisible();
-//   });
-
-// });
-
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'fs';
 
-const BASE_URL = 'http://localhost:5500';
-
-// 🔥 Helper anti-flaky cookies
-async function acceptCookies(page) {
-  const popup = page.locator('#cookie-popup');
-
-  if (await popup.isVisible()) {
-    await page.click('#accept-cookies');
-    await expect(popup).toBeHidden();
-  }
-}
+import { BASE_URL, skipOnboarding, acceptCookies, openMap, expectSeededDraw } from './helpers.js';
 
 // 🧠 Mapping RGAA simplifié
 function mapRGAA(tags) {
@@ -488,6 +13,7 @@ function mapRGAA(tags) {
 }
 
 test.describe('Loto Tracker - Tests complets', () => {
+  test.beforeEach(async ({ page }) => { await skipOnboarding(page); });
 
   test('Page se charge correctement (SEO + structure)', async ({ page }) => {
     await page.goto(BASE_URL);
@@ -542,10 +68,7 @@ test.describe('Loto Tracker - Tests complets', () => {
     await page.goto(BASE_URL);
     await acceptCookies(page);
 
-    await page.waitForSelector('#last6');
-
-    const cards = await page.locator('#last6 div').count();
-    expect(cards).toBeGreaterThan(0);
+    await expectSeededDraw(page.locator('#last6'));
   });
 
   test('Recherche de tirage fonctionne', async ({ page }) => {
@@ -555,35 +78,33 @@ test.describe('Loto Tracker - Tests complets', () => {
     await page.fill('#startDate', '2024-01-01');
     await page.fill('#endDate', '2024-12-31');
 
-    await page.getByRole('button', { name: /Rechercher/i }).click();
-
-    await page.waitForSelector('#searchResults');
-
-    const results = await page.locator('#searchResults div').count();
-    expect(results).toBeGreaterThan(0);
+    await page.locator('#searchDrawsBtnSeo').click();
+    await expect(page.locator('#endDate')).toHaveValue('2024-02-01');
+    await expectSeededDraw(page.locator('#searchResults'));
   });
 
   test('Bouton stats ouvre le modal', async ({ page }) => {
     await page.goto(BASE_URL);
     await acceptCookies(page);
 
-    await page.getByRole('button', { name: 'Statistiques du prochain tirage' }).click();
+    await page.locator('#predictionBtnSeo').click();
 
     await expect(page.locator('#predictionModal')).toBeVisible();
+    await expect(page.locator('#predictedNumbers .ball')).toHaveText(['1', '12', '23', '34', '45']);
   });
 
   test('Carte Leaflet s’affiche', async ({ page }) => {
     await page.goto(BASE_URL);
     await acceptCookies(page);
 
-    await page.waitForSelector('#map');
-    await expect(page.locator('.leaflet-container')).toBeVisible();
+    await openMap(page);
   });
 
   test('Bouton localisation visible', async ({ page }) => {
     await page.goto(BASE_URL);
     await acceptCookies(page);
 
+    await openMap(page);
     await expect(page.locator('#locateBtn')).toBeVisible();
   });
 
@@ -592,10 +113,11 @@ test.describe('Loto Tracker - Tests complets', () => {
 
     const popup = page.locator('#cookie-popup');
 
-    if (await popup.isVisible()) {
-      await page.click('#accept-cookies');
-      await expect(popup).toBeHidden();
-    }
+    await expect(popup).toBeVisible();
+    await page.locator('#reject-cookies').click();
+    await expect(popup).toBeHidden();
+    await page.reload();
+    await expect(popup).toBeHidden();
   });
 
   // 🔥 TEST ACCESSIBILITÉ ULTRA COMPLET
@@ -655,14 +177,12 @@ test.describe('Loto Tracker - Tests complets', () => {
   });
 
   test('API backend répond', async ({ request }) => {
-    const response = await request.get('http://localhost:8082/api/last');
-
-    expect([200, 401]).toContain(response.status());
-
-    if (response.status() === 200) {
-      const data = await response.json();
-      expect(data).toBeTruthy();
-    }
+    const response = await request.get('http://127.0.0.1:8082/api/historique/last6');
+    expect(response.status()).toBe(200);
+    const data = await response.json();
+    expect(data).toEqual(expect.arrayContaining([expect.objectContaining({
+      dateDeTirage: '06/01/2024', boule1: 1, boule5: 45, numeroChance: 6
+    })]));
   });
 
   test('Résilience : API down', async ({ page }) => {
