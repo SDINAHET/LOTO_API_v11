@@ -183,6 +183,9 @@ test.describe('Loto Tracker - Tests complets', () => {
     expect(data).toEqual(expect.arrayContaining([expect.objectContaining({
       dateDeTirage: '06/01/2024', boule1: 1, boule5: 45, numeroChance: 6
     })]));
+    const detail = await request.get('http://127.0.0.1:8082/tirage/2024-01-06');
+    expect(detail.status()).toBe(200);
+    expect(await detail.text()).toContain('https://loto-tracker.fr/tirage/2024-01-06');
   });
 
   test('Résilience : API down', async ({ page }) => {

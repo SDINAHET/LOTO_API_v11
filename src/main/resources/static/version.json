@@ -1,8 +1,8 @@
 {
-  "version": "11.1.0-beta.3",
+  "version": "11.1.0-beta.4",
   "channel": "preview",
   "releaseDate": "2026-12-29",
-  "base": "11.1.0-beta.2",
+  "base": "11.1.0-beta.3",
   "branch": "feat/v11.1-modern-dashboard",
   "changes": [
     "Tableau de bord responsive : dernier résultat en premier",
@@ -12,6 +12,7 @@
     "Raccourcis de recherche 7 et 30 jours",
     "Carte chargée uniquement à la demande",
     "Correction compatibilité Docker/Testcontainers et validation CI réelle",
-    "Playwright : données synthétiques en base CI, tests adaptés aux deux interfaces"
+    "Playwright : données synthétiques en base CI, tests adaptés aux deux interfaces",
+    "Tests d'intégration : fixture historique MongoDB isolée et vérification canonique HTTP 200/404"
   ]
 }
