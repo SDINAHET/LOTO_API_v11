@@ -1,0 +1,11 @@
+# Loto Tracker
+
+> Site indépendant, non affilié à FDJ, consacré aux résultats et à l’historique des tirages du Loto français.
+
+## Pages publiques
+- [Dernier résultat publié](https://loto-tracker.fr/dernier-tirage): date et combinaison gagnante réellement enregistrées.
+- [Accueil et derniers tirages](https://loto-tracker.fr/): historique et outils.
+- [Sitemap des résultats datés](https://loto-tracker.fr/sitemap-tirages.xml): URL canonique /tirage/YYYY-MM-DD pour chaque résultat disponible.
+- [Source officielle de vérification](https://www.fdj.fr/jeux-de-tirage/loto/resultats).
+
+Les résultats historiques ne permettent pas de prévoir de manière fiable les futurs tirages.

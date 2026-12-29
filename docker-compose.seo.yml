@@ -1,0 +1,6 @@
+# Optional override: activate SSR front routing without changing the existing front by default.
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend.seo
