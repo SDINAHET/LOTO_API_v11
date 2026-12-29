@@ -18,6 +18,8 @@ Ce fichier accompagne chaque changement. Le numéro dans VERSION et la version p
 
 | 11.1.0-beta.5 | feat/v11.1-modern-dashboard | 29/12/2026 | Ubuntu 24.04 LTS pour Playwright 1.59.0, job frontend indépendant | 11.1.0-beta.4 : 395/395 Java, intégration Docker OK ; navigateur à confirmer |
 
+| 11.1.0-beta.6 | feat/v11.1-modern-dashboard | 29/12/2026 | Scheduling conditionnel, CI sans imports automatiques, contrôle fixture API | 11.1.0-beta.5 : Chromium OK, 14/18 Playwright ; nouvelle CI à confirmer |
+
 ## Politique de versions
 - main : versions de référence à tester avant déploiement.
 - feat/* : travaux et essais, ne jamais les fusionner automatiquement vers main.

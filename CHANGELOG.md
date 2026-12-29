@@ -68,3 +68,10 @@ Branche `feat/v11.1-modern-dashboard`, dérivée de 11.0.1.
 - Runner du job frontend fixé sur ubuntu-24.04 ; versions npm et navigateurs conservées.
 - Le job frontend démarre sa propre stack Docker et ne dépend d'aucun résultat/artifact de job précédent : exécution indépendante pour obtenir les résultats navigateur même si un autre job échoue. Tous les jobs restent bloquants.
 - Nouvelle CI à confirmer.
+
+## 11.1.0-beta.6 – Isolation des tâches planifiées en CI (29/12/2026)
+- Ubuntu 24.04 : installation Chromium validée et 18 tests navigateur exécutés. 14 réussis, 4 échoués : le scraping initial remplace les fixtures MongoDB par les résultats récents FDJ.
+- Déplacer @EnableScheduling dans une configuration conditionnelle app.scheduling.enabled (true par défaut, production inchangée).
+- APP_SCHEDULING_ENABLED=false uniquement dans la CI principale et son override Docker Compose ; les services restent disponibles pour les appels directs et leurs tests.
+- Deux tests unitaires vérifient activation par défaut et désactivation explicite ; contrôle HTTP avec jq avant Playwright pour valider la fixture.
+- Tests existants conservés, nouvelle CI à confirmer.

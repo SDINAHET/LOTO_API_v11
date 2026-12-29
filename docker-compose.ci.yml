@@ -3,5 +3,6 @@ services:
   backend:
     environment:
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      APP_SCHEDULING_ENABLED: "false"
   mongodb:
     image: mongo:7.0

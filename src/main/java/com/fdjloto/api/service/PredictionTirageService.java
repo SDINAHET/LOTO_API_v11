@@ -18,13 +18,11 @@ import java.util.concurrent.TimeUnit;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
-import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.context.event.EventListener;
 
 
 
 @SpringBootApplication
-@EnableScheduling // ✅ Active la planification
 
 @Service
 public class PredictionTirageService {
