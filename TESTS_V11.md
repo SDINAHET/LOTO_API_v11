@@ -19,3 +19,10 @@ Avant correction : 182 tests, 180 réussis et 2 erreurs Docker API 1.32 < 1.40. 
 - [CI 11.0.3](https://github.com/SDINAHET/LOTO_API_v11/actions/runs/52545712011) : 182/182 tests Maven ; 212/213 Failsafe ; 1 échec, 0 erreur, 0 ignoré. HistoriqueControllerIT.shouldGetDrawByDate réclamait HTTP 200 pour /tirage/2026-03-02 dans une base sans cette donnée ; le contrôleur renvoie volontairement 404 pour le passé absent.
 - Le test crée et supprime désormais un document Historique6Detail synthétique et vérifie le contenu SEO ; le test 404 couvre également la vraie route. Le fixture navigateur utilise le jour civil Europe/Paris (2024-01-05T23:00Z = 2024-01-06 00:00 CET) et vérifie GET /tirage/2024-01-06.
 - Vérification Node.js et conversion horaire OK ; exécution Java locale indisponible (Maven absent), nouvelle CI requise.
+
+
+## 11.0.5 : compatibilité OS Playwright
+- [CI 11.0.4](https://github.com/SDINAHET/LOTO_API_v11/actions/runs/52548514548) : 182 tests Surefire et 213 tests Failsafe réussis, aucune erreur ni test ignoré ; job Docker Compose terminé avec succès.
+- Job frontend arrêté à l'installation Chromium : Playwright 1.59.0 refusait Ubuntu 26.04. Aucun test navigateur n'a été exécuté.
+- Fix ciblé : runs-on: ubuntu-24.04 pour le job frontend, qui dispose de sa propre stack Docker et peut démarrer en parallèle, sans suppression ni tolérance d'échec des checks.
+- Nouvelle exécution GitHub Actions nécessaire pour confirmer le résultat.

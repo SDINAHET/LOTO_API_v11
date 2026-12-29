@@ -51,3 +51,10 @@ All notable changes to this project will be documented in this file.
 - Insertion d'un tirage synthétique dans le test lui-même et suppression en finally ; assertions du modèle SEO et du statut 200. Le vrai chemin canonique sans tirage reste testé en 404.
 - Jeu de données Playwright à minuit Europe/Paris pour respecter la recherche MongoDB exacte ; test HTTP de la page canonique ajouté.
 - Aucun changement des contrôleurs de production, aucun test ignoré. Nouvelle CI à confirmer.
+
+## 11.0.5 – Runner Playwright compatible (29/12/2026)
+- CI 11.0.4 : 182/182 tests Surefire et 213/213 tests Failsafe validés, Docker Compose et smoke tests HTTP réussis.
+- Playwright 1.59.0 ne peut pas installer Chromium sur Ubuntu 26.04, désormais sélectionné par ubuntu-latest.
+- Runner du job frontend fixé sur ubuntu-24.04 ; versions npm et navigateurs conservées.
+- Le job frontend démarre sa propre stack Docker et ne dépend d'aucun résultat/artifact de job précédent : exécution indépendante pour obtenir les résultats navigateur même si un autre job échoue. Tous les jobs restent bloquants.
+- Nouvelle CI à confirmer.
