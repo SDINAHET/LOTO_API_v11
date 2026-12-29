@@ -293,7 +293,7 @@ function startCountdown() {
     }
   }
 
-  setInterval(() => {
+  function drawCountdownTick() {
     const now = getParisNow();
     const next = getNextDrawDate();
 
@@ -304,7 +304,7 @@ function startCountdown() {
     const minutes = Math.floor((diffMs / (1000 * 60)) % 60);
     const seconds = Math.floor((diffMs / 1000) % 60);
 
-    infoEl.textContent = `Prochain tirage : ${joursFr[next.getDay()]} à 20h`;
+    infoEl.textContent = `${joursFr[next.getDay()]} ${next.toLocaleDateString("fr-FR", {day:"numeric",month:"long"})} · vers 20h`;
 
     // countdownEl.textContent = `${days}j ${hours}h ${minutes}m ${seconds}s`;
     daysEl.textContent = `${days}j`;
@@ -336,7 +336,9 @@ function startCountdown() {
 
     });
 
-  }, 1000);
+  }
+  drawCountdownTick();
+  setInterval(drawCountdownTick, 1000);
 }
 
 startCountdown();
@@ -550,13 +552,26 @@ startCountdown();
     /* =========================
       Last6
     ========================== */
+    let latestLoading = false;
+    const notifyLatest = (state, draws=[]) => window.dispatchEvent(new CustomEvent("loto:results-state",{detail:{state,draws}}));
     async function loadLast6() {
+      if (latestLoading) return;
+      latestLoading = true;
+      notifyLatest("loading");
       try {
         // const res = await axios.get(`${API_BASE}/api/historique/last20`);
         const res = await axios.get(`${window.API_BASE}/api/historique/last6`);
-        const data = res.data || [];
+        const raw = Array.isArray(res.data) ? res.data : [];
+        const seen = new Set();
+        const data = raw.filter(draw => {
+          const iso = seoDateISO(draw?.dateDeTirage);
+          if (!iso || seen.has(iso)) return false;
+          const numbers = [draw.boule1,draw.boule2,draw.boule3,draw.boule4,draw.boule5];
+          if (new Set(numbers).size!==5 || !numbers.every(n=>Number.isInteger(n)&&n>=1&&n<=49) || !Number.isInteger(draw.numeroChance)||draw.numeroChance<1||draw.numeroChance>10) return false;
+          seen.add(iso); return true;
+        }).sort((a,b)=>seoDateISO(b.dateDeTirage).localeCompare(seoDateISO(a.dateDeTirage))).slice(0,6);
         const container = document.getElementById("last6");
-        if (!Array.isArray(data) || !data.length) return;
+        if (!data.length) { notifyLatest("empty"); return; }
         container.innerHTML = "";
 
         // 1) Render cards
@@ -590,9 +605,13 @@ startCountdown();
           const d = data[0]; // le plus récent
           updateSeoLastDraw(d);
           updateLastDrawJsonLd(d);
+          notifyLatest("success", data);
         }
       } catch (err) {
         console.error(err);
+        notifyLatest("error");
+      } finally {
+        latestLoading = false;
       }
     }
 
@@ -602,6 +621,7 @@ startCountdown();
     });
     document.getElementById("predictionBtnSeo")?.addEventListener("click", showPrediction);
     document.getElementById("searchDrawsBtnSeo")?.addEventListener("click", searchTirages);
+    document.getElementById("refreshLatest")?.addEventListener("click", loadLast6);
     loadLast6();
 
 
@@ -725,7 +745,9 @@ startCountdown();
   function seoDateISO(date) {
     if (typeof date !== "string" || !/^\d{2}\/\d{2}\/\d{4}$/.test(date)) return null;
     const [day, month, year] = date.split("/");
-    return `${year}-${month}-${day}`;
+    const iso = `${year}-${month}-${day}`;
+    const parsed = new Date(iso + "T12:00:00Z");
+    return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0,10)===iso ? iso : null;
   }
   function updateLastDrawJsonLd(draw) {
     const iso = seoDateISO(draw.dateDeTirage);
@@ -1129,7 +1151,16 @@ startCountdown();
       if(mapMobile) fetchPOIs(userLat, userLon, 30000, mapMobile, poiLayerMobile, "mapStatusMobile");
     });
 
-    initMapDesktop();
+    const mapPanel = document.getElementById("dashboardMapPanel");
+    if (mapPanel) {
+      mapPanel.addEventListener("toggle", () => {
+        if (!mapPanel.open) return;
+        if (!mapDesktop) initMapDesktop();
+        else mapDesktop.invalidateSize();
+      });
+    } else {
+      initMapDesktop();
+    }
 
     const mapModalEl = document.getElementById("mapModal");
     mapModalEl?.addEventListener("shown.bs.modal", () => {

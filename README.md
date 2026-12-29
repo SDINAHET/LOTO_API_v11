@@ -989,3 +989,6 @@ WARN[0000] /mnt/d/Users/steph/Documents/6ème trimestre/LOTO_API_v9/docker-compo
  ✔ Container loto_api_v9-frontend-1   Started                                      12.4s
 root@UID7E:/mnt/d/Users/steph/Documents/6ème trimestre/LOTO_API_v9#
 ```
+
+## Branche de modernisation V11.1
+[Documentation V11.1](docs/MODERNISATION_V11_1.md) — tableau de bord responsive, thèmes et outils locaux. Cette branche reste en bêta, à tester avant fusion et mise en production.

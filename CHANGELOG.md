@@ -36,3 +36,13 @@ All notable changes to this project will be documented in this file.
 - Création privée de .env.local par script (clé JWT aléatoire).
 - Configuration serveur via .env.production ignoré, modèle .env.production.example.
 - VERSION, /version.json et journal des évolutions depuis V10.
+
+## 11.1.0-beta.1 – tableau de bord modernisé (29/12/2026)
+Branche `feat/v11.1-modern-dashboard`, dérivée de 11.0.1.
+- Nouvelle hiérarchie visuelle, dernier tirage au premier plan, boules et Chance différenciées.
+- Compte à rebours compact indicatif, historique responsive, thèmes clair et sombre locaux.
+- Copie du résultat et actualisation manuelle sans perte de la donnée déjà chargée en cas d'erreur.
+- Comparaison locale de cinq numéros distincts et de Chance, sans authentification ni calcul de gain.
+- Raccourcis 7/30 jours, carte chargée à la demande ; fonctions historiques préservées.
+- SSR et HTML statique synchronisés, liens canoniques et JSON-LD conservés.
+- Tests Node : quatre réussis. Contrats HTML statiques : vérifiés. Chromium indisponible : smoke navigateur fourni, à exécuter. Pas de publication sur le VPS.

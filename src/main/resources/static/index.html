@@ -69,6 +69,7 @@
   <!--  Layout (header/footer) -->
   <script src="/assets/js/layout.js"></script>
   <link rel="stylesheet" href="/assets/css/index.css">
+  <link rel="stylesheet" href="/assets/css/dashboard-v11.css">
 
 
   <link rel="stylesheet" href="assets/css/demo-onboarding.css">
@@ -80,14 +81,15 @@
 
 
 </head>
-<body>
+<body class="dashboard-v11">
   <noscript>
     <p style="color:#fff;padding:12px;">
       Consultez le <a href="/dernier-tirage">dernier résultat du Loto</a> sans JavaScript.
     </p>
   </noscript>
 
-  <!--  Header injecté par layout.js -->
+  <a class="dashboard-skip" href="#mainDashboard">Aller au contenu</a>
+  <!-- Header injecté par layout.js -->
   <div id="appHeader"></div>
 
   <!-- Overlay -->
@@ -101,89 +103,93 @@
 
 
     <!-- Main -->
-    <main class="main">
+    <main class="main" id="mainDashboard">
 
-      <!-- Hero / countdown -->
-      <section class="panel hero-loto">
-
-        <div class="hero-left">
-
-          <h1>Résultats du Loto Français</h1>
-
-          <p class="hero-subtitle">
-            Consultez les derniers résultats du Loto,
-            recherchez un tirage par date et accédez
-            à l’historique.
-          </p>
-
-          <div class="hero-next-draw" id="nextDrawInfo">
-            <i class="fa-solid fa-calendar-days"></i>
-            Prochain tirage : —
-          </div>
-
-          <div class="hero-countdown">
-
-            <div class="count-box">
-              <span id="daysBox">0j</span>
-              <small>JOURS</small>
-            </div>
-
-            <div class="count-box">
-              <span id="hoursBox">00h</span>
-              <small>HEURES</small>
-            </div>
-
-            <div class="count-box">
-              <span id="minutesBox">00m</span>
-              <small>MINUTES</small>
-            </div>
-
-            <div class="count-box">
-              <span id="secondsBox">00s</span>
-              <small>SECONDES</small>
-            </div>
-
-          </div>
-
-          <button
-            class="btn-primary-app hero-btn"
-            id="predictionBtnSeo"
-          >
-            <i class="fa-solid fa-chart-column"></i>
-            Statistiques du prochain tirage
-          </button>
-
+      <section class="dashboard-title">
+        <div>
+          <p class="dashboard-eyebrow">Loto français · Site indépendant</p>
+          <h1>Résultats du Loto</h1>
+          <p>Retrouvez les tirages, consultez les rapports et vérifiez vos numéros.</p>
         </div>
-
-        <div class="hero-visual">
-
-          <div class="network-glow"></div>
-
-          <div class="network-grid"></div>
-
-          <div class="floating-particles"></div>
-
-        </div>
-
+        <button type="button" class="dashboard-button dashboard-theme" id="dashboardTheme" aria-label="Activer le thème clair" aria-pressed="false"><i class="fa-solid fa-sun" aria-hidden="true"></i><span>Thème clair</span></button>
       </section>
+      <div class="dashboard-overview">
+        <section class="dashboard-card latest-card" aria-labelledby="latestTitle">
+          <div class="dashboard-card-header">
+            <div>
+              <p class="dashboard-kicker"><span class="live-dot" aria-hidden="true"></span> Dernier résultat publié</p>
+              <h2 id="latestTitle">Le dernier tirage</h2>
+            </div>
+            <button type="button" class="dashboard-icon-button" id="refreshLatest" aria-label="Actualiser les résultats" title="Actualiser les résultats"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i></button>
+          </div>
+          <div id="latestDrawContent">
+            <p class="dashboard-date" id="latestDrawDate">Chargement du dernier résultat…</p>
+            <div class="dashboard-winning-numbers" id="latestWinningNumbers" aria-label="Numéros gagnants">
+              <span class="dashboard-ball dashboard-placeholder">—</span><span class="dashboard-ball dashboard-placeholder">—</span><span class="dashboard-ball dashboard-placeholder">—</span><span class="dashboard-ball dashboard-placeholder">—</span><span class="dashboard-ball dashboard-placeholder">—</span>
+              <span class="dashboard-ball dashboard-chance dashboard-placeholder">—</span>
+            </div>
+          </div>
+          <p id="seoLastDraw" class="dashboard-result-text">Consultez le dernier résultat publié sur la page du dernier tirage.</p>
+          <div class="dashboard-actions">
+            <a class="dashboard-button dashboard-primary" id="latestDrawLink" href="/dernier-tirage">Détail du tirage <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <button type="button" class="dashboard-button" id="copyLatest" disabled><i class="fa-solid fa-copy" aria-hidden="true"></i> Copier le résultat</button>
+          </div>
+          <p class="dashboard-status" id="latestStatus" role="status" aria-live="polite"> </p>
+        </section>
+
+        <section class="dashboard-card next-card" aria-labelledby="nextTitle">
+          <div class="dashboard-card-header">
+            <div><p class="dashboard-kicker"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Calendrier habituel</p><h2 id="nextTitle">Prochain tirage</h2></div>
+          </div>
+          <p class="dashboard-date" id="nextDrawInfo">Calcul de la prochaine date…</p>
+          <div class="hero-countdown dashboard-countdown" aria-label="Temps estimé avant le tirage">
+            <div class="count-box"><span id="daysBox">—</span><small>JOURS</small></div>
+            <div class="count-box"><span id="hoursBox">—</span><small>HEURES</small></div>
+            <div class="count-box"><span id="minutesBox">—</span><small>MIN</small></div>
+            <div class="count-box"><span id="secondsBox">—</span><small>SEC</small></div>
+          </div>
+          <p class="dashboard-note">Horaire indicatif pour les tirages réguliers ; les tirages spéciaux peuvent différer.</p>
+          <div class="dashboard-actions">
+            <button type="button" class="dashboard-button" id="predictionBtnSeo"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Statistiques historiques</button>
+            <a class="dashboard-source" href="https://www.fdj.fr/jeux-de-tirage/loto/resultats" rel="noopener noreferrer">Source officielle FDJ <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          </div>
+        </section>
+      </div>
 
 
-      <!-- Last 20 -->
-      <section class="panel">
+      <!-- Recent draws -->
+      <section class="dashboard-card history-card" aria-labelledby="recentTitle">
         <div class="panel-head">
-          <h2>Derniers tirages</h2>
-          <a href="/dernier-tirage">Consulter le dernier résultat du Loto</a>
+          <h2 id="recentTitle">Historique récent</h2>
+          <a href="#searchDraws" class="dashboard-source">Rechercher par date <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
         </div>
-        <p id="seoLastDraw">Les derniers résultats publiés sont disponibles sur la page du dernier tirage.</p>
+        
         <div class="cards-grid" id="last6"></div>
       </section>
 
+<section class="dashboard-card checker-card" aria-labelledby="checkTitle">
+        <div class="dashboard-card-header">
+          <div><h2 id="checkTitle">Vérifier mes numéros</h2><p class="dashboard-note">Comparez une combinaison avec le dernier résultat publié. Aucun compte nécessaire.</p></div>
+          <i class="fa-solid fa-ticket dashboard-section-icon" aria-hidden="true"></i>
+        </div>
+        <form id="quickTicketCheck" class="dashboard-check-form">
+          <label for="quickNumbers">5 numéros (1–49)<input id="quickNumbers" name="numbers" inputmode="numeric" placeholder="Ex. 6 18 28 35 46" autocomplete="off" required maxlength="20"></label>
+          <label for="quickChance">Chance (1–10)<input id="quickChance" name="chance" type="number" inputmode="numeric" placeholder="1–10" min="1" max="10" step="1" required></label>
+          <button type="submit" class="dashboard-button dashboard-primary" id="checkTicketBtn" disabled><i class="fa-solid fa-check" aria-hidden="true"></i> Comparer</button>
+        </form>
+        <div id="quickTicketResult" class="dashboard-check-result" role="status" aria-live="polite"></div>
+        <p class="dashboard-note">Vérification locale du tirage principal, sans calcul de gain. Vérifiez tout gain auprès de la FDJ.</p>
+      </section>
       <!-- Search -->
-      <section class="panel">
+      <section class="dashboard-card" id="searchDraws" aria-labelledby="searchTitle">
         <div class="panel-head">
-          <h2>Rechercher un tirage</h2>
+          <h2 id="searchTitle">Rechercher un tirage</h2>
         </div>
 
+        <div class="dashboard-date-shortcuts" aria-label="Périodes de recherche">
+          <button type="button" class="dashboard-button" data-range-days="7">7 derniers jours</button>
+          <button type="button" class="dashboard-button" data-range-days="30">30 derniers jours</button>
+        </div>
         <div class="search-grid">
           <label class="field">
             <span>Du</span>
@@ -206,15 +212,11 @@
         </div>
       </section>
 
-      <!--  Footer injecté par layout.js -->
-      <div id="appFooter"></div>
-    </main>
-
-    <!-- Right sidebar (map desktop) -->
-    <aside class="rightbar">
+      <details class="dashboard-card dashboard-map" id="dashboardMapPanel">
+        <summary><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Carte interactive <span class="dashboard-note">Afficher à la demande</span></summary>
       <div class="map-head">
         <div>
-          <h2><i class="fa-solid fa-map-location-dot"></i> Carte de démonstration</h2>
+          <h3>Carte des points de vente publics</h3>
           <div class="small" id="mapStatus">Localisation : —</div>
         </div>
         <div class="map-actions">
@@ -231,7 +233,13 @@
         <!-- Source : OpenStreetMap (Leaflet) + Overpass (gratuit). -->
         Source : OpenStreetMap
       </div>
-    </aside>
+          </details>
+      <p class="dashboard-version"><a href="/version.json">Version 11.1.0 beta 1</a> · Loto Tracker indépendant de la FDJ</p>
+      <!-- Footer injecté par layout.js -->
+      <div id="appFooter"></div>
+    </main>
+
+
   </div>
 
   <!-- Prediction Modal -->
@@ -239,11 +247,12 @@
     <div class="modal-dialog modal-xl">
       <div class="modal-content glass">
         <div class="modal-header">
-          <h5 class="modal-title">Statistiques du prochain tirage</h5>
+          <h5 class="modal-title">Statistiques historiques</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <h6 class="muted">Numéros probables</h6>
+          <p class="dashboard-note">Les fréquences historiques ne permettent pas de prédire de façon fiable les prochains tirages.</p>
+          <h6 class="muted">Numéros proposés par le modèle historique</h6>
           <div id="predictedNumbers" style="margin: 10px 0 16px;"></div>
 
           <h6 class="muted">Numéro Chance</h6>
@@ -365,6 +374,7 @@
   <script src="/assets/vendors/bootstrap/bootstrap.bundle.min.js"></script>
   <script src="/assets/vendors/leaflet/leaflet.js"></script>
 
+  <script src="/assets/js/dashboard-v11.js"></script>
   <script src="/assets/js/index.js"></script>
 
   <!-- IA (si tu l'utilises) -->

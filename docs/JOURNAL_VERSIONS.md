@@ -8,6 +8,8 @@ Ce fichier accompagne chaque changement. Le numéro dans VERSION et la version p
 | 11.0.0 | main | 29/12/2026 | SSR accueil, URLs canoniques, JSON-LD, sitemap résultats réels, RSS, robots, llms.txt, tests SEO et guide | 479 fichiers vérifiés, JS/syntaxe OK, Maven indisponible |
 | 11.0.1 | main | 29/12/2026 | .env public sans secrets, script .env.local privé, variables de production séparées, journal intégré et version.json | Vérifications statiques et script de configuration |
 
+| 11.1.0-beta.1 | feat/v11.1-modern-dashboard | 29/12/2026 | Tableau de bord responsive, thèmes, copie/actualisation, comparaison locale, raccourcis, carte à la demande | 4 tests Node OK, HTML statique OK ; navigateur et backend à valider |
+
 ## Politique de versions
 - main : versions de référence à tester avant déploiement.
 - feat/* : travaux et essais, ne jamais les fusionner automatiquement vers main.
