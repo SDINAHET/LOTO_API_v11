@@ -1,0 +1,19 @@
+# Journal de versions – Loto Tracker
+
+Ce fichier accompagne chaque changement. Le numéro dans VERSION et la version publique dans /version.json sont mis à jour à chaque livraison. Les modifications de code correspondent à des commits Git identifiables. Les dates correspondent aux dates de livraison, pas aux dates de publication de tirage.
+
+| Version | Branche | Date | Modifications | Validation |
+|---|---|---|---|---|
+| 10 | dépôt LOTO_API_v10 | état de départ | Application Spring Boot, PostgreSQL, MongoDB, frontend JavaScript, pages résultats dynamiques, Docker | Référence fournie par Stéphane |
+| 11.0.0 | main | 29/12/2026 | SSR accueil, URLs canoniques, JSON-LD, sitemap résultats réels, RSS, robots, llms.txt, tests SEO et guide | 479 fichiers vérifiés, JS/syntaxe OK, Maven indisponible |
+| 11.0.1 | main | 29/12/2026 | .env public sans secrets, script .env.local privé, variables de production séparées, journal intégré et version.json | Vérifications statiques et script de configuration |
+
+## Politique de versions
+- main : versions de référence à tester avant déploiement.
+- feat/* : travaux et essais, ne jamais les fusionner automatiquement vers main.
+- 11.0.x : corrections et maintenance de V11.
+- 11.x.0 : nouvelles fonctionnalités et interfaces.
+- Chaque livraison : VERSION, version.json, CHANGELOG.md, JOURNAL_VERSIONS.md, tests et archive si demandée.
+
+## Configuration publique / privée
+Le .env suivi est une configuration d'apprentissage sans clé JWT, mots de passe réels ni coordonnées de production. Il permet de créer un fichier local privé avec `python3 scripts/init-local-env.py`. Le serveur utilise un fichier .env.production séparé : prendre les identifiants EXISTANTS des DB, et une clé JWT privée. La rotation de clé ferme les sessions. Ne jamais déposer ces fichiers privés sur GitHub.

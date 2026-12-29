@@ -2,7 +2,7 @@
 
 Version basée sur LOTO_API_v10 avec rendu serveur, URL canoniques, indexation des résultats réels, sitemap et JSON-LD améliorés.
 
-**Guide complet : [docs/SEO_GEO_V11.md](docs/SEO_GEO_V11.md).** Avant déploiement, créer une configuration locale .env à partir de .env.example et exécuter les tests. Aucun déploiement automatique n'est réalisé par cette version.
+**Guide complet : [docs/SEO_GEO_V11.md](docs/SEO_GEO_V11.md).** Configuration publique .env : exécuter `python3 scripts/init-local-env.py` pour créer .env.local privé. Voir [journal de versions](docs/JOURNAL_VERSIONS.md). Pour le VPS, recopier .env.production.example en .env.production et compléter avec vos secrets existants, puis utiliser --env-file .env.production. Exécuter les tests avant tout déploiement. Aucun déploiement automatique n'est réalisé par cette version.
 
 ---
 <!-- # LOTO API

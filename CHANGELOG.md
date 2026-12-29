@@ -30,3 +30,9 @@ All notable changes to this project will be documented in this file.
 - Override frontend SEO, validation HTTP et tests de régression.
 - Configuration JWT externalisée ; exclusion des secrets et bases privées.
 - Consulter docs/SEO_GEO_V11.md avant tout déploiement.
+
+## 11.0.1 – configuration publique et journal de version (29/12/2026)
+- Publication de .env public de développement, uniquement paramètres non secrets.
+- Création privée de .env.local par script (clé JWT aléatoire).
+- Configuration serveur via .env.production ignoré, modèle .env.production.example.
+- VERSION, /version.json et journal des évolutions depuis V10.

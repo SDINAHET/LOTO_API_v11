@@ -38,9 +38,10 @@ build/
 /logs
 /node_modules
 
-.env
+!.env
 .env.*
 !.env.example
+!.env.production.example
 .env.exemple
 /scripts
 .venv/

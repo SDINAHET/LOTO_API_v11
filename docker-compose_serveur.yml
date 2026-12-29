@@ -24,13 +24,13 @@ services:
       # SPRING_DATA_MONGODB_URI: mongodb://mongodb:27017/lotodb
 
       # 🔐 Mongo sécurisé
-      SPRING_DATA_MONGODB_URI: mongodb://mongo:mongo@mongodb:27017/lotodb?authSource=admin
+      SPRING_DATA_MONGODB_URI: ${MONGO_URI:?Renseigner MONGO_URI dans .env.production}
       # SPRING_DATA_MONGODB_URI: mongodb://mongo:mongo@mongodb:27017/lotodb?authSource=lotodb
 
       # Postgres
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/lotodb
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_DATASOURCE_USERNAME: ${DB_USER:-postgres}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?Renseigner DB_PASSWORD dans .env.production}
 
     networks:
       - monitoring_shared
@@ -52,8 +52,8 @@ services:
     ports:
       - "27018:27017"
     environment:
-      MONGO_INITDB_ROOT_USERNAME: mongo
-      MONGO_INITDB_ROOT_PASSWORD: mongo
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:-mongo}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Renseigner MONGO_ROOT_PASSWORD dans .env.production}
       MONGO_INITDB_DATABASE: lotodb
       TZ: Europe/Paris
     volumes:
@@ -73,8 +73,8 @@ services:
       - "5434:5432"
     environment:
       POSTGRES_DB: lotodb
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Renseigner DB_PASSWORD dans .env.production}
       TZ: Europe/Paris
       PGTZ: Europe/Paris
     volumes:

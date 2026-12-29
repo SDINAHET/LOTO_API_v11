@@ -16,14 +16,14 @@ Rendre les données déjà présentes dans le backend découvrables dès le prem
 
 ## Déploiement de test, avant la production
 1. Conserver la sauvegarde du code, reverse proxy, base PostgreSQL/MongoDB et variables d'environnement sur le VPS. Ne pas recréer les volumes ni réinitialiser la base.
-2. Copier `.env.example` en `.env` et compléter avec vos VRAIS paramètres locaux. Générer la clé JWT via `openssl rand -hex 48`. La rotation déconnectera les sessions existantes. Vérifier également tous les identifiants de base de données des Compose existants. Aucun ancien secret ne doit être publié.
+2. Le .env public ne contient aucun secret. Exécuter `python3 scripts/init-local-env.py` pour créer .env.local privé ; pour le VPS, copier .env.production.example en .env.production privé et renseigner vos paramètres existants. Générer une nouvelle clé JWT via `openssl rand -hex 48` seulement si vous acceptez la rotation. La rotation déconnectera les sessions existantes. Vérifier également tous les identifiants de base de données des Compose existants. Aucun ancien secret ne doit être publié.
 3. Compiler et tester : `./mvnw -B test`, puis `./mvnw -B verify` avec les bases et services appropriés. En local/test, injecter une clé JWT de test distincte.
 4. Si Apache/Traefik route actuellement l'accueil vers le conteneur front, il faut acheminer **l'URL exacte /** ainsi que les routes SEO vers Spring Boot. La V11 fournit l'override optionnel suivant :
    ```bash
-   docker compose -f docker-compose.yml -f docker-compose.seo.yml config
-   docker compose -f docker-compose.yml -f docker-compose.seo.yml up -d --build
+   docker compose --env-file .env.local -f docker-compose.yml -f docker-compose.seo.yml config
+   docker compose --env-file .env.local -f docker-compose.yml -f docker-compose.seo.yml up -d --build
    ```
-   Pour la variante serveur, utiliser le même override avec `docker-compose_serveur.yml` après validation de vos volumes, réseau monitoring_shared, variables, proxy TLS et routes existantes. Ne pas exécuter aveuglément en production. L'override Nginx route l'accueil, tirages, sitemap, RSS, robots, llms, images OG et API ; les autres pages restent statiques.
+   Pour la variante serveur, utiliser `docker compose --env-file .env.production -f docker-compose_serveur.yml -f docker-compose.seo.yml up -d --build` après validation de vos volumes, réseau monitoring_shared, variables, proxy TLS et routes existantes. Ne pas exécuter aveuglément en production. L'override Nginx route l'accueil, tirages, sitemap, RSS, robots, llms, images OG et API ; les autres pages restent statiques.
 5. Le CSP de l'accueil SSR autorise uniquement les domaines tiers déjà utilisés pour carte et météo, sans autoriser de scripts inline. Tester les fonctions d'origine (modal, recherche date, carte, connexion, tickets, historique). Le fallback statique est volontairement conservé.
 6. Lancer `python3 scripts/seo-smoke.py http://localhost:5500` sur staging. Une erreur 404 sur un résultat réel doit être vérifiée côté source DB. Ne pas publier si une régression est constatée.
 7. Après déploiement, exécuter le même contrôle sur https://loto-tracker.fr.
@@ -38,6 +38,6 @@ Rendre les données déjà présentes dans le backend découvrables dès le prem
 - Ne pas utiliser l'API Google Indexing pour les pages de résultats de Loto : elle n'est pas prévue à cet usage. Aucun hack d'indexation, aucune garantie de délai.
 
 ## Limitations
-Le ZIP exclut les dossiers de diplôme et de maquette, rapports, bases SQLite utilisateurs/tickets et pièces historiques non nécessaires à l'application, ainsi que .env. Le code de migration est conservé. Les secrets précédemment présents dans les sources ne doivent plus être utilisés. La compilation Maven n'a pas pu être effectuée dans l'environnement de préparation (téléchargement Maven indisponible). Les tests Java joints doivent être exécutés sur CI ou staging. Aucune mise en production n'est effectuée automatiquement.
+Le ZIP exclut les dossiers de diplôme et de maquette, rapports, bases SQLite utilisateurs/tickets et pièces historiques non nécessaires à l'application, ainsi que les fichiers d’environnement privés. Le code de migration est conservé. Les secrets précédemment présents dans les sources ne doivent plus être utilisés. La compilation Maven n'a pas pu être effectuée dans l'environnement de préparation (téléchargement Maven indisponible). Les tests Java joints doivent être exécutés sur CI ou staging. Aucune mise en production n'est effectuée automatiquement.
 
 Les CSV init/data des comptes, tickets et gains sont fournis vides, sans données personnelles. Le script init/05-db-init-sql.sh est destructif (TRUNCATE) : ne jamais lancer sur la base de production existante.
