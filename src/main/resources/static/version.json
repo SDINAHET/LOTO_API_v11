@@ -1,8 +1,8 @@
 {
-  "version": "11.1.0-beta.6",
+  "version": "11.1.0-beta.7",
   "channel": "preview",
   "releaseDate": "2026-12-29",
-  "base": "11.1.0-beta.5",
+  "base": "11.1.0-beta.6",
   "branch": "feat/v11.1-modern-dashboard",
   "changes": [
     "Tableau de bord responsive : dernier résultat en premier",
@@ -15,6 +15,7 @@
     "Playwright : données synthétiques en base CI, tests adaptés aux deux interfaces",
     "Tests d'intégration : fixture historique MongoDB isolée et vérification canonique HTTP 200/404",
     "CI Playwright sur Ubuntu 24.04 LTS, indépendamment de la suite Maven",
-    "Planification isolée en CI pour empêcher le scraping FDJ d'écraser les fixtures Playwright"
+    "Planification isolée en CI pour empêcher le scraping FDJ d'écraser les fixtures Playwright",
+    "Test de la configuration de planification isolé des variables d'environnement du runner"
   ]
 }

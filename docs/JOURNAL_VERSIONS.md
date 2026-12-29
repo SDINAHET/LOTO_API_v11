@@ -20,6 +20,8 @@ Ce fichier accompagne chaque changement. Le numéro dans VERSION et la version p
 
 | 11.1.0-beta.6 | feat/v11.1-modern-dashboard | 29/12/2026 | Scheduling conditionnel, CI sans imports automatiques, contrôle fixture API | 11.1.0-beta.5 : Chromium OK, 14/18 Playwright ; nouvelle CI à confirmer |
 
+| 11.1.0-beta.7 | feat/v11.1-modern-dashboard | 29/12/2026 | Test de scheduling isolé des variables globales CI, défaut production vérifié | CI à confirmer |
+
 ## Politique de versions
 - main : versions de référence à tester avant déploiement.
 - feat/* : travaux et essais, ne jamais les fusionner automatiquement vers main.
