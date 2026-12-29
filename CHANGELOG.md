@@ -75,3 +75,9 @@ All notable changes to this project will be documented in this file.
 - Migration des paramètres V10 et de la clé JWT existante avec vérification non destructive de MongoDB et PostgreSQL avant écriture locale privée.
 - Les répertoires persistants, ports et réseaux de production sont conservés. Le script ne redémarre ni ne modifie les bases.
 - Aucun secret réel publié. Test statique/Python ; validation VPS et CI à confirmer.
+
+## 11.0.9 — Accueil compact et détails unifiés (29/12/2026)
+- Un seul lien « Détail du tirage » par carte, y compris les résultats de recherche ; ouvre la fenêtre complète existante en JavaScript et conserve l'URL datée sans JavaScript ou en nouvel onglet.
+- Suppression du résumé visible redondant ; le lien Dernier tirage est déplacé dans le pied de page, les métadonnées et le JSON-LD restent alimentés par le résultat réel.
+- Compte à rebours compact, grille responsive, boules plus lisibles, état de chargement/erreur explicite et retour du focus après fermeture du détail.
+- Rendu statique et Thymeleaf cohérents. Test Playwright enrichi ; syntaxe JS et assertions locales validées. Validation navigateur réelle en CI à confirmer.

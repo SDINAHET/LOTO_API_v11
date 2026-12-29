@@ -111,9 +111,7 @@
           <h1>Résultats du Loto Français</h1>
 
           <p class="hero-subtitle">
-            Consultez les derniers résultats du Loto,
-            recherchez un tirage par date et accédez
-            à l’historique.
+            Résultats, historique et rapports de gains.
           </p>
 
           <div class="hero-next-draw" id="nextDrawInfo">
@@ -168,21 +166,20 @@
       </section>
 
 
-      <!-- Last 20 -->
-      <section class="panel">
+      <!-- Recent draws -->
+      <section class="panel draws-panel" aria-labelledby="recentDrawsTitle">
         <div class="panel-head">
-          <h2>Derniers tirages</h2>
-          <a href="/dernier-tirage">Consulter le dernier résultat du Loto</a>
+          <h2 id="recentDrawsTitle">Derniers tirages</h2>
         </div>
-        <p id="seoLastDraw" th:text="${latestSummary}">Les derniers résultats publiés sont disponibles sur la page du dernier tirage.</p>
+        <p id="drawStatus" class="draw-status" role="status" th:attr="hidden=${drawCards.isEmpty() ? null : 'hidden'}">Aucun tirage disponible pour le moment.</p>
         <div class="cards-grid" id="last6">
           <article class="result-card" th:each="draw : ${drawCards}">
             <h3><time th:datetime="${draw.iso()}" th:text="${draw.label()}"></time></h3>
-            <div class="balls" aria-label="Résultat">
+            <div class="balls" role="group" aria-label="Résultat">
               <span class="ball" th:each="n : ${draw.numbers()}" th:text="${n}"></span>
-              <span class="ball chance" th:text="${draw.chance()}"></span>
+              <span class="ball chance" role="img" th:attr="aria-label=${'Numéro Chance ' + draw.chance()}" th:text="${draw.chance()}"></span>
             </div>
-            <a class="btn-mini" th:href="${'/tirage/' + draw.iso()}">Détail du tirage</a>
+            <a class="btn-mini draw-detail" th:href="${'/tirage/' + draw.iso()}" th:attr="data-draw-date=${draw.iso()}"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Détail du tirage <i class="fa-solid fa-angle-right draw-detail-chevron" aria-hidden="true"></i></a>
           </article>
         </div>
       </section>
@@ -216,7 +213,7 @@
       </section>
 
       <!--  Footer injecté par layout.js -->
-      <div id="appFooter"></div>
+      <div id="appFooter"><footer class="footer"><a href="/dernier-tirage">Dernier tirage</a></footer></div>
     </main>
 
     <!-- Right sidebar (map desktop) -->
@@ -249,7 +246,7 @@
       <div class="modal-content glass">
         <div class="modal-header">
           <h5 class="modal-title">Statistiques du prochain tirage</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
         </div>
         <div class="modal-body">
           <h6 class="muted">Numéros probables</h6>
@@ -269,12 +266,12 @@
   </div>
 
   <!-- Detail Modal -->
-  <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-content glass">
         <div class="modal-header">
           <h5 class="modal-title" id="detailModalLabel">Détail du tirage</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
         </div>
         <div class="modal-body" id="modalBody">Chargement.</div>
         <div class="modal-footer">
@@ -291,7 +288,7 @@
         <!-- <div class="modal-header">
           <h5 class="modal-title">🗺️ Points proches (30 km)</h5> -->
           <h5 class="modal-title"><i class="fa-solid fa-map-location-dot"></i> Carte de démonstration - points de vente publics</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
         </div>
         <div class="modal-body">
           <div class="d-flex gap-2 flex-wrap mb-3">

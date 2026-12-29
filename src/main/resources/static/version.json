@@ -1,8 +1,8 @@
 {
-  "version": "11.0.8",
+  "version": "11.0.9",
   "channel": "stable",
   "releaseDate": "2026-12-29",
-  "base": "11.0.7",
+  "base": "11.0.8",
   "changes": [
     "Configuration publique .env sans secrets",
     "Configuration VPS privée séparée",
@@ -13,6 +13,7 @@
     "CI Playwright sur Ubuntu 24.04 LTS, indépendamment de la suite Maven",
     "Planification isolée en CI pour empêcher le scraping FDJ d'écraser les fixtures Playwright",
     "Test de la configuration de planification isolé des variables d'environnement du runner",
-    "VPS : configuration Spring Boot privée, contrôle des identifiants existants et retrait de la dépendance au .env de développement"
+    "VPS : configuration Spring Boot privée, contrôle des identifiants existants et retrait de la dépendance au .env de développement",
+    "Accueil compact : un seul détail par tirage, modal accessible, lien canonique conservé, résumé redondant retiré"
   ]
 }

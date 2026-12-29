@@ -22,6 +22,8 @@ Ce fichier accompagne chaque changement. Le numéro dans VERSION et la version p
 
 | 11.0.8 | main | 29/12/2026 | Configuration VPS dans application-vps.properties ; migration contrôlée des identifiants V10 ; aucun changement de données | Tests statiques et tests Python avec Docker simulé ; validation réelle VPS/CI à confirmer |
 
+| 11.0.9 | main | 29/12/2026 | Interface compacte : un seul détail/modal par carte, suppression du résumé visible redondant, URL SEO préservées | Syntaxe JS, 12 assertions locales ; Playwright à confirmer en CI |
+
 ## Politique de versions
 - main : versions de référence à tester avant déploiement.
 - feat/* : travaux et essais, ne jamais les fusionner automatiquement vers main.

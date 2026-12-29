@@ -625,6 +625,8 @@
     return `
       <footer class="footer" role="contentinfo" aria-label="Pied de page du site">
 
+        <a href="/dernier-tirage">Dernier tirage</a>
+
         <a href="mentions_legales.html"
           aria-label="Consulter les mentions légales">
           Mentions légales
@@ -652,10 +654,10 @@
           © 2026
         </span>
 
-        <a href="https://github.com/SDINAHET/LOTO_API_v8"
+        <a href="https://github.com/SDINAHET/LOTO_API_v11"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Voir le projet LOTO API v6 sur GitHub (nouvel onglet)">
+          aria-label="Voir le projet LOTO API V11 sur GitHub (nouvel onglet)">
           <i class="fa-brands fa-github" aria-hidden="true"></i>
           <span>SDINAHET</span>
         </a>

@@ -550,55 +550,82 @@ startCountdown();
     /* =========================
       Last6
     ========================== */
-    async function loadLast6() {
-      try {
-        // const res = await axios.get(`${API_BASE}/api/historique/last20`);
-        const res = await axios.get(`${window.API_BASE}/api/historique/last6`);
-        const data = res.data || [];
-        const container = document.getElementById("last6");
-        if (!Array.isArray(data) || !data.length) return;
-        container.innerHTML = "";
-
-        // 1) Render cards
-        data.forEach(draw => {
-          const iso = seoDateISO(draw.dateDeTirage);
-          const numbers = [draw.boule1, draw.boule2, draw.boule3, draw.boule4, draw.boule5, draw.numeroChance];
-          if (!iso || !numbers.every(n => Number.isInteger(n) && n > 0 && n <= 49)) return;
-          const dayName = getDayName(draw.dateDeTirage);
-          const card = document.createElement("article");
-          card.className = "result-card";
-          card.innerHTML = `
-            <h3>${dayName} ${draw.dateDeTirage}</h3>
-            <div class="balls" aria-label="Résultat">
-              <span class="ball">${draw.boule1}</span>
-              <span class="ball">${draw.boule2}</span>
-              <span class="ball">${draw.boule3}</span>
-              <span class="ball">${draw.boule4}</span>
-              <span class="ball">${draw.boule5}</span>
-              <span class="ball chance">${draw.numeroChance}</span>
-            </div>
-            <a class="btn-mini" href="/tirage/${iso}">
-              <i class="fa-solid fa-circle-info"></i> Détail du tirage
-            </a>
-            <button class="btn-mini" type="button" data-draw-date="${draw.dateDeTirage}">Aperçu</button>
-          `;
-          container.appendChild(card);
-        });
-
-        // 2)  SEO snippet + JSON-LD dynamique (une seule fois)
-        if (data.length > 0) {
-          const d = data[0]; // le plus récent
-          updateSeoLastDraw(d);
-          updateLastDrawJsonLd(d);
+    function makeDrawCard(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      const iso = seoDateISO(raw.dateDeTirage);
+      if (!iso) return null;
+      const date = iso.split("-").reverse().join("/");
+      const numbers = [raw.boule1, raw.boule2, raw.boule3, raw.boule4, raw.boule5];
+      const chance = raw.numeroChance;
+      if (!numbers.every(n => Number.isInteger(n) && n >= 1 && n <= 49)
+          || !Number.isInteger(chance) || chance < 1 || chance > 10) return null;
+      const card = document.createElement("article");
+      card.className = "result-card";
+      const title = document.createElement("h3");
+      const time = document.createElement("time");
+      time.dateTime = iso;
+      time.textContent = getDayName(date) + " " + date;
+      title.append(time);
+      const balls = document.createElement("div");
+      balls.className = "balls";
+      balls.setAttribute("role", "group");
+      balls.setAttribute("aria-label", "Résultat");
+      for (const n of [...numbers, chance]) {
+        const ball = document.createElement("span");
+        const isChance = balls.children.length === 5;
+        ball.className = isChance ? "ball chance" : "ball";
+        ball.textContent = String(n);
+        if (isChance) {
+          ball.setAttribute("role", "img");
+          ball.setAttribute("aria-label", "Numéro Chance " + n);
         }
+        balls.append(ball);
+      }
+      const link = document.createElement("a");
+      link.className = "btn-mini draw-detail";
+      link.href = "/tirage/" + iso;
+      link.dataset.drawDate = date;
+      link.innerHTML = '<i class="fa-solid fa-circle-info" aria-hidden="true"></i> Détail du tirage <i class="fa-solid fa-angle-right draw-detail-chevron" aria-hidden="true"></i>';
+      card.append(title, balls, link);
+      return { card, draw: { ...raw, dateDeTirage: date } };
+    }
+
+    async function loadLast6() {
+      const container = document.getElementById("last6");
+      if (!container) return;
+      const status = document.getElementById("drawStatus");
+      const showStatus = message => {
+        if (status && !container.querySelector(".result-card")) {
+          status.hidden = false;
+          status.textContent = message;
+        }
+      };
+      showStatus("Chargement des tirages…");
+      try {
+        const res = await axios.get(window.API_BASE + "/api/historique/last6");
+        const cards = Array.isArray(res.data) ? res.data.map(makeDrawCard).filter(Boolean) : [];
+        if (!cards.length) {
+          showStatus("Aucun tirage disponible pour le moment.");
+          return;
+        }
+        container.replaceChildren(...cards.map(item => item.card));
+        if (status) status.hidden = true;
+        updateLastDrawJsonLd(cards[0].draw);
       } catch (err) {
         console.error(err);
+        showStatus("Impossible de charger les tirages. Réessayez dans quelques instants.");
       }
     }
 
+    // One crawlable link per card. With JavaScript, an ordinary click opens the
+    // existing complete detail modal; modified clicks retain native navigation.
     document.addEventListener("click", event => {
-      const button = event.target.closest("button[data-draw-date]");
-      if (button) viewDetails(button.dataset.drawDate);
+      const link = event.target.closest("a.draw-detail[data-draw-date]");
+      if (!link || event.defaultPrevented || event.button !== 0 ||
+          event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+          !window.bootstrap?.Modal || !document.getElementById("detailModal")) return;
+      event.preventDefault();
+      viewDetails(link.dataset.drawDate, link.href, link);
     });
     document.getElementById("predictionBtnSeo")?.addEventListener("click", showPrediction);
     document.getElementById("searchDrawsBtnSeo")?.addEventListener("click", searchTirages);
@@ -608,18 +635,46 @@ startCountdown();
     /* =========================
       DÉTAIL TIRAGE (MODAL COMPLET)
     ========================== */
-    async function viewDetails(date){
+    let detailRequestId = 0;
+    async function viewDetails(date, pageUrl, trigger){
+      const iso = seoDateISO(date);
+      if (!iso) return;
+      date = iso.split("-").reverse().join("/");
+      const modalElement = document.getElementById("detailModal");
+      const body = document.getElementById("modalBody");
+      const label = document.getElementById("detailModalLabel");
+      if (!modalElement || !body || !label) return;
+      const requestId = ++detailRequestId;
+      const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+      label.textContent = "Détail du tirage — " + getDayName(date) + " " + date;
+      body.innerHTML = '<p class="muted" role="status">Chargement du détail…</p>';
+      modalElement.addEventListener("hidden.bs.modal", () => {
+        if (requestId === detailRequestId) detailRequestId++;
+        if (trigger?.isConnected) trigger.focus();
+      }, { once: true });
+      modal.show(trigger);
+      const showError = message => {
+        body.replaceChildren();
+        const p = document.createElement("p");
+        p.className = "text-warning";
+        p.textContent = message;
+        const link = document.createElement("a");
+        link.href = pageUrl || "/tirage/" + iso;
+        link.className = "btn-mini";
+        link.textContent = "Consulter la page du tirage";
+        body.append(p, link);
+      };
       try{
-        const formattedDate = formatDateForAPI(date);
+        const formattedDate = iso;
         // const apiUrl = `${API_BASE}/api/historique/last20/Detail/tirage/${formattedDate}`;
         const apiUrl = `${window.API_BASE}/api/historique/last6/Detail/tirage/${formattedDate}`;
 
         const res = await axios.get(apiUrl);
         const data = res.data;
+        if (requestId !== detailRequestId) return;
 
         if(!data){
-          document.getElementById("modalBody").innerHTML = "<p class='text-warning'>Aucun détail trouvé.</p>";
-          new bootstrap.Modal(document.getElementById("detailModal")).show();
+          showError("Aucun détail trouvé.");
           return;
         }
 
@@ -697,11 +752,10 @@ startCountdown();
           ${buildCodesGagnantsBlock(data)}
         `;
 
-        new bootstrap.Modal(document.getElementById("detailModal")).show();
       }catch(err){
+        if (requestId !== detailRequestId) return;
         console.error(err);
-        document.getElementById("modalBody").innerHTML = "<p class='text-danger'>Erreur lors du chargement des détails.</p>";
-        new bootstrap.Modal(document.getElementById("detailModal")).show();
+        showError("Erreur lors du chargement des détails.");
       }
     }
 
@@ -710,22 +764,12 @@ startCountdown();
     /* =========================
       aéliore affichage dernier tirage dans google et SEO
     ========================== */
-  function updateSeoLastDraw(draw) {
-    const el = document.getElementById("seoLastDraw");
-    if (!el || !draw) return;
-
-    const date = draw.dateDeTirage;
-    const dayName = getDayName(date);
-    const nums = [draw.boule1, draw.boule2, draw.boule3, draw.boule4, draw.boule5].join(" ");
-    const chance = draw.numeroChance;
-
-    el.textContent = `Dernier tirage (${dayName} ${date}) : ${nums} | Chance : ${chance}.`;
-  }
-
   function seoDateISO(date) {
-    if (typeof date !== "string" || !/^\d{2}\/\d{2}\/\d{4}$/.test(date)) return null;
-    const [day, month, year] = date.split("/");
-    return `${year}-${month}-${day}`;
+    if (typeof date !== "string") return null;
+    const iso = /^\d{2}\/\d{2}\/\d{4}$/.test(date) ? date.split("/").reverse().join("-") : date;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+    const parsed = new Date(iso + "T00:00:00Z");
+    return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === iso ? iso : null;
   }
   function updateLastDrawJsonLd(draw) {
     const iso = seoDateISO(draw.dateDeTirage);
@@ -743,7 +787,7 @@ startCountdown();
       "@id": "https://loto-tracker.fr/dernier-tirage#webpage",
       "url": "https://loto-tracker.fr/dernier-tirage",
       "name": "Dernier résultat Loto",
-      "description": document.getElementById("seoLastDraw")?.textContent,
+      "description": "Résultat du " + getDayName(draw.dateDeTirage) + " " + draw.dateDeTirage + " : " + [draw.boule1, draw.boule2, draw.boule3, draw.boule4, draw.boule5].join(", ") + ". Numéro Chance : " + draw.numeroChance + ".",
       "temporalCoverage": iso,
       "isPartOf": {"@id": "https://loto-tracker.fr/#website"}
     });
@@ -857,25 +901,8 @@ startCountdown();
       const pageItems = searchAllResults.slice(start, start + pageSize);
 
       pageItems.forEach(draw => {
-        const iso = seoDateISO(draw.dateDeTirage);
-        if (!iso || ![draw.boule1, draw.boule2, draw.boule3, draw.boule4, draw.boule5, draw.numeroChance].every(n => Number.isInteger(n) && n > 0 && n <= 49)) return;
-        const dayName = getDayName(draw.dateDeTirage);
-        const card = document.createElement("article");
-        card.className = "result-card";
-        card.innerHTML = `
-          <h3>${dayName} ${draw.dateDeTirage}</h3>
-          <div class="balls">
-            <span class="ball">${draw.boule1}</span>
-            <span class="ball">${draw.boule2}</span>
-            <span class="ball">${draw.boule3}</span>
-            <span class="ball">${draw.boule4}</span>
-            <span class="ball">${draw.boule5}</span>
-            <span class="ball chance">${draw.numeroChance}</span>
-          </div>
-          <a class="btn-mini" href="/tirage/${iso}"><i class="fa-solid fa-circle-info"></i> Détail du tirage</a>
-          <button class="btn-mini" type="button" data-draw-date="${draw.dateDeTirage}">Aperçu</button>
-        `;
-        container.appendChild(card);
+        const item = makeDrawCard(draw);
+        if (item) container.appendChild(item.card);
       });
 
       const prev = document.createElement("button");
