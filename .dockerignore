@@ -1,0 +1,7 @@
+
+.git
+.vps/
+.vps-setup-*/
+.env
+.env.*
+docker-compose_serveur.*-local.yml

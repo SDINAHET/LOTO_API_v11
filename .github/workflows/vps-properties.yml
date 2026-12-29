@@ -1,0 +1,32 @@
+name: VPS configuration validation
+on:
+  push:
+    paths:
+      - docker-compose_serveur.yml
+      - scripts/prepare-vps-config.py
+      - scripts/test-prepare-vps-config.py
+      - .github/workflows/vps-properties.yml
+  pull_request:
+    paths:
+      - docker-compose_serveur.yml
+      - scripts/prepare-vps-config.py
+      - scripts/test-prepare-vps-config.py
+      - .github/workflows/vps-properties.yml
+jobs:
+  vps-config:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Migration unit tests (no production DB)
+        run: python3 scripts/test-prepare-vps-config.py
+      - name: Validate server Compose with synthetic credentials
+        shell: bash
+        run: |
+          umask 077
+          mkdir .vps
+          printf 'spring.data.mongodb.uri=mongodb://test:fake@mongodb:27017/lotodb?authSource=admin\napp.jwtSecret=synthetic-test-key-not-for-production\n' > .vps/application-vps.properties
+          printf 'MONGO_INITDB_ROOT_USERNAME=test\nMONGO_INITDB_ROOT_PASSWORD=fake\n' > .vps/mongodb.conf
+          printf 'POSTGRES_USER=postgres\nPOSTGRES_PASSWORD=fake\n' > .vps/postgres.conf
+          printf 'MONGO_URI=mongodb://test:fake@mongodb:27017/lotodb?authSource=admin\n' > .vps/ai.conf
+          docker compose --env-file /dev/null -f docker-compose_serveur.yml config --quiet
+          rm -rf .vps

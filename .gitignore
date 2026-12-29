@@ -72,3 +72,8 @@ test_front.sh
 users_mongo.sh
 
 *.db
+
+# Configuration privée de production (ne jamais commiter)
+/.vps/
+/.vps-setup-*/
+/docker-compose_serveur.*-local.yml

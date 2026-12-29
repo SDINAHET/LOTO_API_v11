@@ -20,6 +20,8 @@ Ce fichier accompagne chaque changement. Le numéro dans VERSION et la version p
 
 | 11.0.7 | main | 29/12/2026 | Test de scheduling isolé des variables globales CI, défaut production vérifié | CI à confirmer |
 
+| 11.0.8 | main | 29/12/2026 | Configuration VPS dans application-vps.properties ; migration contrôlée des identifiants V10 ; aucun changement de données | Tests statiques et tests Python avec Docker simulé ; validation réelle VPS/CI à confirmer |
+
 ## Politique de versions
 - main : versions de référence à tester avant déploiement.
 - feat/* : travaux et essais, ne jamais les fusionner automatiquement vers main.
@@ -28,4 +30,4 @@ Ce fichier accompagne chaque changement. Le numéro dans VERSION et la version p
 - Chaque livraison : VERSION, version.json, CHANGELOG.md, JOURNAL_VERSIONS.md, tests et archive si demandée.
 
 ## Configuration publique / privée
-Le .env suivi est une configuration d'apprentissage sans clé JWT, mots de passe réels ni coordonnées de production. Il permet de créer un fichier local privé avec `python3 scripts/init-local-env.py`. Le serveur utilise un fichier .env.production séparé : prendre les identifiants EXISTANTS des DB, et une clé JWT privée. La rotation de clé ferme les sessions. Ne jamais déposer ces fichiers privés sur GitHub.
+Le .env suivi est une configuration d'apprentissage sans clé JWT, mots de passe réels ni coordonnées de production. Il permet de créer un fichier local privé avec `python3 scripts/init-local-env.py`. Depuis 11.0.8, le serveur utilise `.vps/application-vps.properties` et des fichiers privés réservés aux conteneurs de bases ; voir [migration VPS](VPS_PROPERTIES_V11.md). Importer les identifiants existants, sans changer les mots de passe ni la clé JWT. Ne jamais déposer ces fichiers privés sur GitHub.

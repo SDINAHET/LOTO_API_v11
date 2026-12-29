@@ -69,3 +69,9 @@ All notable changes to this project will be documented in this file.
 ## 11.0.7 – Test du comportement par défaut (29/12/2026)
 - Le test de configuration isolé n'hérite pas de APP_SCHEDULING_ENABLED=false du runner : vérification réelle du défaut production (true) et du paramètre false explicite.
 - Aucun changement des contrôleurs ni des tests navigateur. CI à confirmer.
+
+## 11.0.8 — Rétablissement configuration VPS (29/12/2026)
+- Spring Boot charge `.vps/application-vps.properties` monté en lecture seule ; le Compose serveur ne consomme plus les identifiants du `.env` de développement.
+- Migration des paramètres V10 et de la clé JWT existante avec vérification non destructive de MongoDB et PostgreSQL avant écriture locale privée.
+- Les répertoires persistants, ports et réseaux de production sont conservés. Le script ne redémarre ni ne modifie les bases.
+- Aucun secret réel publié. Test statique/Python ; validation VPS et CI à confirmer.
