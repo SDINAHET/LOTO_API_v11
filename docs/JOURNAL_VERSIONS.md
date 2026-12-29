@@ -12,6 +12,8 @@ Ce fichier accompagne chaque changement. Le numéro dans VERSION et la version p
 
 | 11.0.3 | main | 29/12/2026 | Fixtures MongoDB uniquement CI ; tests Playwright et route API actualisés | 11.0.2 : 182 tests Maven réussis ; JS/YAML valides ; E2E à confirmer |
 
+| 11.0.4 | main | 29/12/2026 | Test d'historique avec fixture MongoDB, véritable 404 canonique, fixture Playwright à minuit Paris | 11.0.3 : 182/182 Maven, 212/213 Failsafe ; nouvelle CI à confirmer |
+
 ## Politique de versions
 - main : versions de référence à tester avant déploiement.
 - feat/* : travaux et essais, ne jamais les fusionner automatiquement vers main.

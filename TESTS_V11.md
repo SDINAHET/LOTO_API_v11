@@ -13,3 +13,9 @@ Avant correction : 182 tests, 180 réussis et 2 erreurs Docker API 1.32 < 1.40. 
 - GitHub Actions 11.0.2 : [Maven Build + Unit Tests](https://github.com/SDINAHET/LOTO_API_v11/actions/runs/52544590428) réussis ; 182 tests, 0 échec, 0 erreur, 0 ignoré.
 - Les tests UI attendent désormais les cartes, numéros et liens du tirage synthétique (MongoDB CI), les statistiques et l'ouverture explicite de la carte sur feat. Vérification réelle de GET /api/historique/last6.
 - Node.js --check et YAML : OK. Exécution de cette nouvelle suite et intégration à confirmer avant production.
+
+
+## 11.0.4 : correction de l'ultime échec Failsafe constaté
+- [CI 11.0.3](https://github.com/SDINAHET/LOTO_API_v11/actions/runs/52545712011) : 182/182 tests Maven ; 212/213 Failsafe ; 1 échec, 0 erreur, 0 ignoré. HistoriqueControllerIT.shouldGetDrawByDate réclamait HTTP 200 pour /tirage/2026-03-02 dans une base sans cette donnée ; le contrôleur renvoie volontairement 404 pour le passé absent.
+- Le test crée et supprime désormais un document Historique6Detail synthétique et vérifie le contenu SEO ; le test 404 couvre également la vraie route. Le fixture navigateur utilise le jour civil Europe/Paris (2024-01-05T23:00Z = 2024-01-06 00:00 CET) et vérifie GET /tirage/2024-01-06.
+- Vérification Node.js et conversion horaire OK ; exécution Java locale indisponible (Maven absent), nouvelle CI requise.

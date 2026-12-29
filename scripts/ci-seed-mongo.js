@@ -3,7 +3,7 @@ if (db.getName() !== "lotodb") throw new Error("Unexpected CI database");
 db.historique.replaceOne(
   { _id: "ci-playwright-draw" },
   {
-    _id: "ci-playwright-draw", dateDeTirage: ISODate("2024-01-06T12:00:00Z"),
+    _id: "ci-playwright-draw", dateDeTirage: ISODate("2024-01-05T23:00:00Z"),
     anneeNumeroDeTirage: 2024001, jourDeTirage: "Samedi",
     boule1: 1, boule2: 12, boule3: 23, boule4: 34, boule5: 45,
     numeroChance: 6, combinaisonGagnante: "1-12-23-34-45"

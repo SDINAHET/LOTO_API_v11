@@ -45,3 +45,9 @@ All notable changes to this project will be documented in this file.
 - Jeu de données synthétique injecté uniquement dans la base MongoDB éphémère de la CI ; tests HTTP réels, sans simulation du backend.
 - Playwright : sélecteurs stables, attente des résultats réels, ouverture de la carte à la demande, vérification du consentement cookies et route API publique.
 - Syntaxe JS/YAML validée ; exécution complète GitHub Actions à confirmer.
+
+## 11.0.4 – Historique et intégration déterministe (29/12/2026)
+- Diagnostic GitHub Actions : 182/182 tests Maven, 212/213 tests Failsafe. Le seul échec est HistoriqueControllerIT.shouldGetDrawByDate (404 sur un tirage passé non inséré).
+- Insertion d'un tirage synthétique dans le test lui-même et suppression en finally ; assertions du modèle SEO et du statut 200. Le vrai chemin canonique sans tirage reste testé en 404.
+- Jeu de données Playwright à minuit Europe/Paris pour respecter la recherche MongoDB exacte ; test HTTP de la page canonique ajouté.
+- Aucun changement des contrôleurs de production, aucun test ignoré. Nouvelle CI à confirmer.
