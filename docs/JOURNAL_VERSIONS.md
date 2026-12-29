@@ -10,6 +10,8 @@ Ce fichier accompagne chaque changement. Le numéro dans VERSION et la version p
 
 | 11.1.0-beta.1 | feat/v11.1-modern-dashboard | 29/12/2026 | Tableau de bord responsive, thèmes, copie/actualisation, comparaison locale, raccourcis, carte à la demande | 4 tests Node OK, HTML statique OK ; navigateur et backend à valider |
 
+| 11.1.0-beta.2 | feat/v11.1-modern-dashboard | 29/12/2026 | Correction CI : Testcontainers 1.21.4 (Docker API moderne), retrait du transport docker-java 3.3.6 forcé, YAML Matrix corrigé, audits exploratoires manuels, schéma de base CI isolé et exécution réelle de Maven verify. Tests locaux XML/YAML validés ; résultat CI encore en attente. |
+
 ## Politique de versions
 - main : versions de référence à tester avant déploiement.
 - feat/* : travaux et essais, ne jamais les fusionner automatiquement vers main.

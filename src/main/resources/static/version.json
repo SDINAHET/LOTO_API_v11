@@ -1,8 +1,8 @@
 {
-  "version": "11.1.0-beta.1",
+  "version": "11.1.0-beta.2",
   "channel": "preview",
   "releaseDate": "2026-12-29",
-  "base": "11.0.1",
+  "base": "11.1.0-beta.1",
   "branch": "feat/v11.1-modern-dashboard",
   "changes": [
     "Tableau de bord responsive : dernier résultat en premier",
@@ -10,6 +10,7 @@
     "Copie et actualisation des résultats",
     "Vérificateur local des numéros",
     "Raccourcis de recherche 7 et 30 jours",
-    "Carte chargée uniquement à la demande"
+    "Carte chargée uniquement à la demande",
+    "Correction compatibilité Docker/Testcontainers et validation CI réelle"
   ]
 }

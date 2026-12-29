@@ -46,3 +46,6 @@ Branche `feat/v11.1-modern-dashboard`, dérivée de 11.0.1.
 - Raccourcis 7/30 jours, carte chargée à la demande ; fonctions historiques préservées.
 - SSR et HTML statique synchronisés, liens canoniques et JSON-LD conservés.
 - Tests Node : quatre réussis. Contrats HTML statiques : vérifiés. Chromium indisponible : smoke navigateur fourni, à exécuter. Pas de publication sur le VPS.
+
+## 11.1.0-beta.2 — correction CI
+- Correction CI : Testcontainers 1.21.4 (Docker API moderne), retrait du transport docker-java 3.3.6 forcé, YAML Matrix corrigé, audits exploratoires manuels, schéma de base CI isolé et exécution réelle de Maven verify. Tests locaux XML/YAML validés ; résultat CI encore en attente.

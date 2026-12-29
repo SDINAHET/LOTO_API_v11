@@ -10,3 +10,6 @@
 - OK : syntaxe JavaScript des fichiers nouveaux et modifiés ; structure HTML des deux accueils (IDs préservés, H1, canonical, liens).
 - Smoke navigateur prévu : binaire Chromium manquant dans cet environnement (tentative de démarrage échouée). Le test local avec fixtures est livré dans scripts/tests/dashboard-v11-browser.cjs.
 - Pas de contrôle visuel réel, ni de test intégration Spring/DB/Nginx effectué ici.
+
+## 11.1.0-beta.2 : diagnostic GitHub Actions
+Avant correction : 182 tests, 180 réussis et 2 erreurs Docker API 1.32 < 1.40. Les quatre tests SeoV11Test passent. Correction CI : Testcontainers 1.21.4 (Docker API moderne), retrait du transport docker-java 3.3.6 forcé, YAML Matrix corrigé, audits exploratoires manuels, schéma de base CI isolé et exécution réelle de Maven verify. Tests locaux XML/YAML validés ; résultat CI encore en attente.
