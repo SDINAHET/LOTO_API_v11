@@ -1,8 +1,8 @@
 {
-  "version": "11.0.9",
-  "channel": "stable",
+  "version": "11.1.0-feat2.1",
+  "channel": "experimental",
   "releaseDate": "2026-12-29",
-  "base": "11.0.8",
+  "base": "11.0.9",
   "changes": [
     "Configuration publique .env sans secrets",
     "Configuration VPS privée séparée",
@@ -14,6 +14,7 @@
     "Planification isolée en CI pour empêcher le scraping FDJ d'écraser les fixtures Playwright",
     "Test de la configuration de planification isolé des variables d'environnement du runner",
     "VPS : configuration Spring Boot privée, contrôle des identifiants existants et retrait de la dépendance au .env de développement",
-    "Accueil compact : un seul détail par tirage, modal accessible, lien canonique conservé, résumé redondant retiré"
+    "Accueil compact : un seul détail par tirage, modal accessible, lien canonique conservé, résumé redondant retiré",
+    "feat2 : suppression de la carte de démonstration et des requêtes Overpass de l’accueil ; résultats sur deux colonnes de structure, météo conservée"
   ]
 }

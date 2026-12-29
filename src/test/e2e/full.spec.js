@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'fs';
 
-import { BASE_URL, skipOnboarding, acceptCookies, openMap, expectSeededDraw } from './helpers.js';
+import { BASE_URL, skipOnboarding, acceptCookies, expectSeededDraw } from './helpers.js';
 
 // 🧠 Mapping RGAA simplifié
 function mapRGAA(tags) {
@@ -93,19 +93,17 @@ test.describe('Loto Tracker - Tests complets', () => {
     await expect(page.locator('#predictedNumbers .ball')).toHaveText(['1', '12', '23', '34', '45']);
   });
 
-  test('Carte Leaflet s’affiche', async ({ page }) => {
+  test('Accueil sans carte de démonstration', async ({ page }) => {
     await page.goto(BASE_URL);
     await acceptCookies(page);
-
-    await openMap(page);
+    await expect(page.locator('.rightbar, #mapModal, #locateBtn')).toHaveCount(0);
+    await expectSeededDraw(page.locator('#last6'));
   });
 
-  test('Bouton localisation visible', async ({ page }) => {
+  test('La carte météo de Bretagne est conservée', async ({ page }) => {
     await page.goto(BASE_URL);
     await acceptCookies(page);
-
-    await openMap(page);
-    await expect(page.locator('#locateBtn')).toBeVisible();
+    await expect(page.locator('iframe.meteo-frame-left')).toHaveAttribute('title', 'Carte météo Bretagne');
   });
 
   test('Popup cookies fonctionne', async ({ page }) => {

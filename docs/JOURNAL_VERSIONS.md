@@ -24,6 +24,8 @@ Ce fichier accompagne chaque changement. Le numéro dans VERSION et la version p
 
 | 11.0.9 | main | 29/12/2026 | Interface compacte : un seul détail/modal par carte, suppression du résumé visible redondant, URL SEO préservées | Syntaxe JS, 12 assertions locales ; Playwright à confirmer en CI |
 
+| 11.1.0-feat2.1 | feat2 | 29/12/2026 | Carte de démonstration retirée ; résultats élargis ; météo conservée | Tests statiques JS/HTML/CSS ; CI navigateur à confirmer |
+
 ## Politique de versions
 - main : versions de référence à tester avant déploiement.
 - feat/* : travaux et essais, ne jamais les fusionner automatiquement vers main.

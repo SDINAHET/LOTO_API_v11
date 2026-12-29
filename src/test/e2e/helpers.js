@@ -16,14 +16,6 @@ export async function acceptCookies(page) {
   }
 }
 
-export async function openMap(page) {
-  const panel = page.locator('#dashboardMapPanel');
-  if (await panel.count() && !(await panel.evaluate(el => el.open))) {
-    await panel.locator('summary').click();
-  }
-  await expect(page.locator('#map.leaflet-container')).toBeVisible();
-}
-
 export async function expectSeededDraw(container) {
   const card = container.locator('.result-card').filter({ hasText: '06/01/2024' });
   await expect(card).toHaveCount(1);

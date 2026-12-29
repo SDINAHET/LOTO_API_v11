@@ -81,3 +81,9 @@ All notable changes to this project will be documented in this file.
 - Suppression du résumé visible redondant ; le lien Dernier tirage est déplacé dans le pied de page, les métadonnées et le JSON-LD restent alimentés par le résultat réel.
 - Compte à rebours compact, grille responsive, boules plus lisibles, état de chargement/erreur explicite et retour du focus après fermeture du détail.
 - Rendu statique et Thymeleaf cohérents. Test Playwright enrichi ; syntaxe JS et assertions locales validées. Validation navigateur réelle en CI à confirmer.
+
+## 11.1.0-feat2.1 — Accueil sans carte de démonstration (29/12/2026)
+- Branche `feat2` indépendante de `main` 11.0.9 : carte de droite et variante mobile retirées de l'accueil statique et Thymeleaf.
+- Suppression du chargement Leaflet, des requêtes Overpass et de la géolocalisation associés à cette carte ; panneau météo Bretagne à gauche conservé.
+- Grille à deux colonnes de structure (navigation + contenu), trois cartes de résultats par rangée sur grand écran, responsive sur les autres écrans.
+- Tests adaptés pour vérifier la disparition de la carte sur ordinateur, mobile et HTML serveur, et préserver l'historique et la météo. Aucune modification API, SEO, bases ou configuration VPS.

@@ -73,21 +73,21 @@
 
             <div class="nav-title">Dashboard</div>
 
-            <a class="nav-item${active("index.html") || (path.endsWith("/") ? " active" : "")}" href="index.html" data-map="show">
+            <a class="nav-item${active("index.html") || (path.endsWith("/") ? " active" : "")}" href="index.html">
               <i class="fa-solid fa-chart-line"></i><span>Résultats</span>
             </a>
 
-            <a class="nav-item${active("landing-page.html")}" href="landing-page.html" data-map="show">
+            <a class="nav-item${active("landing-page.html")}" href="landing-page.html">
               <i class="fa-solid fa-play"></i><span>Démo du projet</span>
             </a>
 
-            <a class="nav-item auth-only${active("tickets.html")}" href="tickets.html" data-auth="required" data-map="hide" style="display:none;">
+            <a class="nav-item auth-only${active("tickets.html")}" href="tickets.html" data-auth="required" style="display:none;">
               <i class="fa-solid fa-ticket"></i><span>Tickets</span>
             </a>
-            <a class="nav-item auth-only${active("statistiques.html")}" href="statistiques.html" data-auth="required" data-map="hide" style="display:none;">
+            <a class="nav-item auth-only${active("statistiques.html")}" href="statistiques.html" data-auth="required" style="display:none;">
               <i class="fa-solid fa-signal"></i><span>Statistiques</span>
             </a>
-            <a class="nav-item auth-only${active("profil.html")}" href="profil.html" data-auth="required" data-map="hide" style="display:none;">
+            <a class="nav-item auth-only${active("profil.html")}" href="profil.html" data-auth="required" style="display:none;">
               <i class="fa-solid fa-user-gear"></i><span>Compte</span>
             </a>
 
@@ -120,24 +120,6 @@
 
             </div> -->
 
-            <!-- <div id="sidebarMapBlock">
-
-              <div class="nav-sep"></div>
-
-              <div class="nav-title">
-                Carte
-              </div>
-
-              <button
-                class="btn-map"
-                id="openMapModalBtn"
-                type="button"
-                data-bs-toggle="modal"
-                data-bs-target="#mapModal"
-              >
-                <i class="fa-solid fa-map-location-dot"></i>
-                Ouvrir la carte
-              </button> -->
 
               <div class="nav-sep"></div>
 
@@ -152,7 +134,6 @@
                 loading="lazy">
               </iframe>
 
-            </div>
           </aside>
         `;
       }
@@ -974,195 +955,6 @@ startCountdown();
         container.innerHTML = `<div class="text-danger">Erreur lors de la recherche.</div>`;
       }
     }
-
-    /* =========================
-      MAP (Leaflet + Overpass)
-    ========================== */
-    let mapDesktop, mapMobile, userMarkerDesktop, userMarkerMobile;
-    let poiLayerDesktop = L.layerGroup();
-    let poiLayerMobile = L.layerGroup();
-
-    let userLat = 48.1173; // Rennes
-    let userLon = -1.6778;
-
-
-    // Icône rouge pour la position utilisateur
-    const userRedIcon = L.icon({
-      iconUrl: "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png",
-      shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
-      iconSize: [25, 41],
-      iconAnchor: [12, 41],
-      popupAnchor: [1, -34],
-      shadowSize: [41, 41]
-    });
-
-    // Icône GPS animé (DivIcon) — à placer AVANT initMapDesktop/initMapMobile
-    const gpsDivIcon = L.divIcon({
-      className: "",
-      html: `
-        <div class="gps-wrap">
-          <div class="gps-pulse"></div>
-          <div class="gps-dot"></div>
-        </div>
-      `,
-      iconSize: [18, 18],
-      iconAnchor: [9, 9]
-    });
-
-
-    function initMapDesktop(){
-      mapDesktop = L.map('map', { zoomControl: true }).setView([userLat, userLon], 11);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap'
-      }).addTo(mapDesktop);
-
-      poiLayerDesktop.addTo(mapDesktop);
-
-      //userMarkerDesktop = L.marker([userLat, userLon]).addTo(mapDesktop)
-      userMarkerDesktop = L.marker([userLat, userLon], { icon: userRedIcon }).addTo(mapDesktop)
-      //userMarkerDesktop = L.marker([userLat, userLon], { icon: gpsDivIcon, interactive: true }).addTo(mapDesktop)
-
-
-        .bindPopup("📍 Votre position (approx.)");
-
-      fetchPOIs(userLat, userLon, 30000, mapDesktop, poiLayerDesktop, "mapStatus");
-    }
-
-    function initMapMobile(){
-      mapMobile = L.map('mapMobile', { zoomControl: true }).setView([userLat, userLon], 11);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap'
-      }).addTo(mapMobile);
-
-      poiLayerMobile.addTo(mapMobile);
-
-      //userMarkerMobile = L.marker([userLat, userLon]).addTo(mapMobile)
-      userMarkerMobile = L.marker([userLat, userLon], { icon: userRedIcon }).addTo(mapMobile)
-      //userMarkerMobile = L.marker([userLat, userLon], { icon: gpsDivIcon, interactive: true }).addTo(mapMobile)
-
-
-        .bindPopup("📍 Votre position (approx.)");
-
-      fetchPOIs(userLat, userLon, 30000, mapMobile, poiLayerMobile, "mapStatusMobile");
-    }
-
-    async function fetchPOIs(lat, lon, radiusMeters, map, layerGroup, statusElId){
-      const statusEl = document.getElementById(statusElId);
-      if (!statusEl) return;
-
-      statusEl.textContent = `Localisation : ${lat.toFixed(4)}, ${lon.toFixed(4)} — recherche 30 km…`;
-      layerGroup.clearLayers();
-
-      const query = `
-        [out:json][timeout:25];
-        (
-          node(around:${radiusMeters},${lat},${lon})["shop"="tobacco"];
-          node(around:${radiusMeters},${lat},${lon})["shop"="kiosk"];
-          node(around:${radiusMeters},${lat},${lon})["shop"="convenience"];
-          node(around:${radiusMeters},${lat},${lon})["amenity"="newsagent"];
-        );
-        out center tags;
-      `.trim();
-
-      try{
-        const res = await fetch("https://overpass-api.de/api/interpreter", {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-          body: "data=" + encodeURIComponent(query)
-        });
-
-        if(!res.ok) throw new Error("Overpass error");
-        const json = await res.json();
-
-        const elements = (json.elements || []).slice(0, 120);
-
-        if(elements.length === 0){
-          statusEl.textContent = "Aucun point trouvé dans 30 km (OSM/Overpass).";
-          return;
-        }
-
-        elements.forEach(el => {
-          const name = (el.tags && el.tags.name) ? el.tags.name : "Point proche";
-          const type = (el.tags && (el.tags.shop || el.tags.amenity)) ? (el.tags.shop || el.tags.amenity) : "commerce";
-          const addr = [
-            el.tags?.["addr:housenumber"],
-            el.tags?.["addr:street"],
-            el.tags?.["addr:postcode"],
-            el.tags?.["addr:city"]
-          ].filter(Boolean).join(" ");
-
-          const m = L.circleMarker([el.lat, el.lon], { radius: 7, weight: 1 })
-            .bindPopup(`<b>${name}</b><br><span>${type}</span><br><small>${addr || ""}</small>`);
-
-          layerGroup.addLayer(m);
-        });
-
-        map.setView([lat, lon], 11);
-        statusEl.textContent = `Localisation : ${lat.toFixed(4)}, ${lon.toFixed(4)} — ${elements.length} points trouvés.`;
-      }catch(e){
-        console.error(e);
-        statusEl.textContent = "Erreur Overpass. Réessaie dans quelques secondes.";
-      }
-    }
-
-    function applyUserPosition(lat, lon){
-      userLat = lat; userLon = lon;
-      if(mapDesktop){
-        mapDesktop.setView([lat, lon], 12);
-        userMarkerDesktop.setLatLng([lat, lon]).bindPopup("📍 Votre position");
-        fetchPOIs(lat, lon, 30000, mapDesktop, poiLayerDesktop, "mapStatus");
-      }
-      if(mapMobile){
-        mapMobile.setView([lat, lon], 12);
-        userMarkerMobile.setLatLng([lat, lon]).bindPopup("📍 Votre position");
-        fetchPOIs(lat, lon, 30000, mapMobile, poiLayerMobile, "mapStatusMobile");
-      }
-    }
-
-    async function locateUser(){
-      return new Promise((resolve, reject) => {
-        if(!navigator.geolocation) return reject(new Error("Geolocation unsupported"));
-        navigator.geolocation.getCurrentPosition(
-          pos => resolve(pos.coords),
-          err => reject(err),
-          { enableHighAccuracy:true, timeout:8000, maximumAge:60000 }
-        );
-      });
-    }
-
-    document.getElementById("locateBtn")?.addEventListener("click", async () => {
-      try{
-        const coords = await locateUser();
-        applyUserPosition(coords.latitude, coords.longitude);
-      }catch(e){
-        alert("Impossible de récupérer la position. Autorise la localisation dans le navigateur.");
-      }
-    });
-    document.getElementById("refreshPoisBtn")?.addEventListener("click", () => {
-      if(mapDesktop) fetchPOIs(userLat, userLon, 30000, mapDesktop, poiLayerDesktop, "mapStatus");
-    });
-
-    document.getElementById("locateBtnMobile")?.addEventListener("click", async () => {
-      try{
-        const coords = await locateUser();
-        applyUserPosition(coords.latitude, coords.longitude);
-      }catch(e){
-        alert("Impossible de récupérer la position.");
-      }
-    });
-    document.getElementById("refreshPoisBtnMobile")?.addEventListener("click", () => {
-      if(mapMobile) fetchPOIs(userLat, userLon, 30000, mapMobile, poiLayerMobile, "mapStatusMobile");
-    });
-
-    initMapDesktop();
-
-    const mapModalEl = document.getElementById("mapModal");
-    mapModalEl?.addEventListener("shown.bs.modal", () => {
-      if(!mapMobile) initMapMobile();
-      else mapMobile.invalidateSize();
-    });
 
   // =========================
   // Cookies popup (simple + UX)
