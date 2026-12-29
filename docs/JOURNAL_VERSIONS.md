@@ -16,6 +16,8 @@ Ce fichier accompagne chaque changement. Le numéro dans VERSION et la version p
 
 | 11.1.0-beta.4 | feat/v11.1-modern-dashboard | 29/12/2026 | Test d'historique avec fixture MongoDB, véritable 404 canonique, fixture Playwright à minuit Paris | 11.1.0-beta.3 : 182/182 Maven, 212/213 Failsafe ; nouvelle CI à confirmer |
 
+| 11.1.0-beta.5 | feat/v11.1-modern-dashboard | 29/12/2026 | Ubuntu 24.04 LTS pour Playwright 1.59.0, job frontend indépendant | 11.1.0-beta.4 : 395/395 Java, intégration Docker OK ; navigateur à confirmer |
+
 ## Politique de versions
 - main : versions de référence à tester avant déploiement.
 - feat/* : travaux et essais, ne jamais les fusionner automatiquement vers main.

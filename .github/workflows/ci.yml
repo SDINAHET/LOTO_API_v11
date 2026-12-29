@@ -310,8 +310,9 @@ jobs:
 
   frontend:
     name: 🎭 Playwright E2E Front + Accessibility
-    needs: integration
-    runs-on: ubuntu-latest
+    # Own isolated stack: run independently to diagnose browser failures even if Maven fails.
+    # Playwright 1.59.0 supports Ubuntu 24.04 but not the ubuntu-latest 26.04 image.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     steps:

@@ -1,8 +1,8 @@
 {
-  "version": "11.1.0-beta.4",
+  "version": "11.1.0-beta.5",
   "channel": "preview",
   "releaseDate": "2026-12-29",
-  "base": "11.1.0-beta.3",
+  "base": "11.1.0-beta.4",
   "branch": "feat/v11.1-modern-dashboard",
   "changes": [
     "Tableau de bord responsive : dernier résultat en premier",
@@ -13,6 +13,7 @@
     "Carte chargée uniquement à la demande",
     "Correction compatibilité Docker/Testcontainers et validation CI réelle",
     "Playwright : données synthétiques en base CI, tests adaptés aux deux interfaces",
-    "Tests d'intégration : fixture historique MongoDB isolée et vérification canonique HTTP 200/404"
+    "Tests d'intégration : fixture historique MongoDB isolée et vérification canonique HTTP 200/404",
+    "CI Playwright sur Ubuntu 24.04 LTS, indépendamment de la suite Maven"
   ]
 }
