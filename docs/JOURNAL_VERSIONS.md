@@ -8,6 +8,8 @@ Ce fichier accompagne chaque changement. Le numéro dans VERSION et la version p
 | 11.0.0 | main | 29/12/2026 | SSR accueil, URLs canoniques, JSON-LD, sitemap résultats réels, RSS, robots, llms.txt, tests SEO et guide | 479 fichiers vérifiés, JS/syntaxe OK, Maven indisponible |
 | 11.0.1 | main | 29/12/2026 | .env public sans secrets, script .env.local privé, variables de production séparées, journal intégré et version.json | Vérifications statiques et script de configuration |
 
+| 11.0.2 | main | 29/12/2026 | Correction CI : Testcontainers 1.21.4 (Docker API moderne), retrait du transport docker-java 3.3.6 forcé, YAML Matrix corrigé, audits exploratoires manuels, schéma de base CI isolé et exécution réelle de Maven verify. Tests locaux XML/YAML validés ; résultat CI encore en attente. |
+
 ## Politique de versions
 - main : versions de référence à tester avant déploiement.
 - feat/* : travaux et essais, ne jamais les fusionner automatiquement vers main.

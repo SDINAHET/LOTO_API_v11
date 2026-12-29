@@ -5,6 +5,7 @@ on:
   pull_request:
 
 env:
+  COMPOSE_FILE: docker-compose.yml:docker-compose.ci.yml
   JWT_SECRET: ci-only-not-for-production-0123456789-abcdefghijk
 jobs:
   build:
@@ -51,9 +52,23 @@ jobs:
       - name: 📦 Build (skip tests)
         run: mvn -B clean install -DskipTests
 
-      - name: 🧪 Unit Tests
+      - name: 🧪 JUnit + tests DB/E2E Testcontainers
         # run: mvn -B test -Dtest='*Test' -Dsurefire.failIfNoSpecifiedTests=false
-        run: mvn -B test -Dtest='*Test' -Dsurefire.failIfNoSpecifiedTests=false -Dspring.profiles.active=ci
+        run: mvn -B test -Dtest='*Test' -Dspring.profiles.active=ci
+
+
+      - name: Generate coverage from executed tests
+        if: always()
+        run: mvn -B jacoco:report
+
+      - name: Upload Maven unit and coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-testcontainers-reports
+          path: |
+            target/surefire-reports/
+            target/site/jacoco/
 
   integration:
     name: 🐳 Docker Compose Integration Tests + Jacoco reports
@@ -151,89 +166,25 @@ jobs:
       #       mvn -B clean verify \
       #           -Dspring.profiles.active=ci
 
-      - name: 📊 Run tests + JaCoCo + Summary
+      - name: Maven integration-test suite (separate databases)
+        env:
+          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5434/lotodb_ci_tests
+          SPRING_DATASOURCE_USERNAME: postgres
+          SPRING_DATASOURCE_PASSWORD: postgres
+          SPRING_DATA_MONGODB_URI: mongodb://mongo:mongo@localhost:27018/lotodb_ci_tests?authSource=admin
         run: |
-          set +e
-          mvn -B jacoco:report | tee /tmp/maven_loto_tests.log
-          # mvn -B clean verify -Dspring.profiles.active=ci | tee /tmp/maven_loto_tests.log
-          MAVEN_EXIT_CODE=${PIPESTATUS[0]}
-          set -e
+          docker compose exec -T postgres psql -U postgres -d postgres -c 'CREATE DATABASE lotodb_ci_tests;'
+          mvn -B verify -Dspring.profiles.active=ci
 
-          echo ""
-          echo "========================================"
-          echo "📊 RÉSUMÉ TESTS BACKEND / E2E API"
-          echo "========================================"
-
-          grep "Tests run:" /tmp/maven_loto_tests.log | tail -5000 || true
-
-          echo ""
-          echo "========================================"
-          echo "📊 SYNTHÈSE MAVEN"
-          echo "========================================"
-          echo ""
-
-          if [ "$MAVEN_EXIT_CODE" -eq 0 ]; then
-            echo "✅ Tests backend terminés"
-            echo "   Maven/JUnit/Failsafe : OK"
-            echo "   E2E API Backend      : OK"
-            echo "   JaCoCo couverture    : OK"
-          else
-            echo "❌ Tests backend en échec"
-            echo "   Maven/JUnit/Failsafe : FAILED"
-            echo "   E2E API Backend      : NON VALIDÉ"
-            echo "   JaCoCo couverture    : NON GÉNÉRÉE"
-            echo ""
-            echo "👉 Voir les logs Maven au-dessus."
-            exit "$MAVEN_EXIT_CODE"
-          fi
-      - name: 🔎 Debug JaCoCo
-        if: always()
-        run: |
-            echo "=== exec ==="
-            find . -name "*.exec"
-
-            echo "=== html ==="
-            find . -name "index.html" | grep jacoco || true
-
-            echo "=== target ==="
-            ls -lah target || true
-
-            echo "=== site ==="
-            ls -lah target/site || true
-
-            echo "=== jacoco ==="
-            ls -lah target/site/jacoco || true
-
-            echo "=== jacoco index ==="
-            cat target/site/jacoco/index.html >/dev/null && echo "✅ index.html exists" || echo "❌ index.html missing"
-
-      # - name: 🔎 Debug JaCoCo files
-      #   if: always()
-      #   run: |
-      #     pwd
-      #     ls -la
-      #     find . -path "*/target/site/jacoco/index.html" -print
-      #     find . -name "jacoco.exec" -print
-      - name: 📤 Upload JaCoCo HTML Report
+      - name: Upload integration and coverage reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: jacoco-report
-          path: target/site/jacoco/
-          retention-days: 30
-
-      - name: 📝 JaCoCo Summary
-        if: always()
-        run: |
-          echo "## 📊 JaCoCo Coverage Report" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "Rapport HTML généré dans l'artifact : **jacoco-report**" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          if [ -f target/site/jacoco/index.html ]; then
-            echo "✅ Rapport JaCoCo généré avec succès." >> $GITHUB_STEP_SUMMARY
-          else
-            echo "❌ Rapport JaCoCo introuvable." >> $GITHUB_STEP_SUMMARY
-          fi
+          name: integration-jacoco-report
+          path: |
+            target/surefire-reports/
+            target/failsafe-reports/
+            target/site/jacoco/
 
       # ✅ Fix du problème "relation public.users does not exist"
       # On attend explicitement que les migrations/DDL aient créé la table.

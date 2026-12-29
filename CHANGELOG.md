@@ -36,3 +36,6 @@ All notable changes to this project will be documented in this file.
 - Création privée de .env.local par script (clé JWT aléatoire).
 - Configuration serveur via .env.production ignoré, modèle .env.production.example.
 - VERSION, /version.json et journal des évolutions depuis V10.
+
+## 11.0.2 — correction CI
+- Correction CI : Testcontainers 1.21.4 (Docker API moderne), retrait du transport docker-java 3.3.6 forcé, YAML Matrix corrigé, audits exploratoires manuels, schéma de base CI isolé et exécution réelle de Maven verify. Tests locaux XML/YAML validés ; résultat CI encore en attente.

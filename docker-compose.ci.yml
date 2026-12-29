@@ -1,0 +1,7 @@
+# CI only: fresh databases without production volumes. Never use on a VPS.
+services:
+  backend:
+    environment:
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+  mongodb:
+    image: mongo:7.0

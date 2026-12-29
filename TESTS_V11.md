@@ -4,3 +4,6 @@
 - OK : JSON-LD statique valide en JSON, liens HTML, présence H1/canonical, contrat noindex, suppression EventCompleted, données de comptes/tickets retirées.
 - Tests JUnit ajoutés / adaptés ; compilation et intégration non exécutées : le téléchargement Maven 3.9.9 a échoué dans l'environnement.
 - Pas de contrôle de fonctionnement de Spring Boot, PostgreSQL, MongoDB, Nginx ou de Google Search Console dans cet environnement. À vérifier en staging avant mise en production.
+
+## 11.0.2 : diagnostic GitHub Actions
+Avant correction : 182 tests, 180 réussis et 2 erreurs Docker API 1.32 < 1.40. Les quatre tests SeoV11Test passent. Correction CI : Testcontainers 1.21.4 (Docker API moderne), retrait du transport docker-java 3.3.6 forcé, YAML Matrix corrigé, audits exploratoires manuels, schéma de base CI isolé et exécution réelle de Maven verify. Tests locaux XML/YAML validés ; résultat CI encore en attente.

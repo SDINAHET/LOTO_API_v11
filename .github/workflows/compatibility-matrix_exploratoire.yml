@@ -2,8 +2,6 @@ name: 🧪 Compatibility Matrix - Exploratoire
 
 on:
   workflow_dispatch:
-  push:
-  pull_request:
 
 env:
   JWT_SECRET: ci-only-not-for-production-0123456789-abcdefghijk

@@ -11,7 +11,7 @@
 # # #     strategy:
 # # #       fail-fast: false
 # # #       matrix:
-# # #         java: [17, 21]
+# # #         java: [21]
 # # #         postgres: [14, 15, 16]
 # # #         mongo: [5, 6, 7]
 
@@ -70,7 +70,7 @@
 # #     strategy:
 # #       fail-fast: false
 # #       matrix:
-# #         java: [17, 21]
+# #         java: [21]
 # #         postgres: [14, 15, 16]
 # #         mongo: [5, 6, 7]
 
@@ -151,7 +151,7 @@
 # #       - name: Build & Test
 # #         id: test_step
 # #         run: mvn clean verify
-# #         continue-on-error: true
+# # 
 
 # #       # ===============================
 # #       # VISUAL RESULT (TABLEAU)
@@ -199,7 +199,7 @@
 #     strategy:
 #       fail-fast: false
 #       matrix:
-#         java: [17, 21]
+#         java: [21]
 #         postgres: [14, 15, 16]
 #         mongo: [5, 6, 7]
 
@@ -275,7 +275,7 @@
 #       - name: Build & Test
 #         id: test_step
 #         run: mvn clean verify
-#         continue-on-error: true
+# 
 
 #       # ===============================
 #       # TABLEAU GITHUB
@@ -371,11 +371,11 @@
 #           path: dashboard.html
 
 
-i-Version Matrix Test
+name: Multi-Version Matrix Test
 
+# Audits étendus à lancer volontairement : la CI principale reste automatique.
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
 
 env:
   JWT_SECRET: ci-only-not-for-production-0123456789-abcdefghijk
@@ -386,7 +386,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        java: [17, 21]
+        java: [21]
         postgres: [14, 15, 16]
         mongo: [5, 6, 7]
 
@@ -462,7 +462,7 @@ jobs:
       - name: Build & Test
         id: test_step
         run: mvn clean verify
-        continue-on-error: true
+
 
       # ===============================
       # TABLEAU GITHUB
