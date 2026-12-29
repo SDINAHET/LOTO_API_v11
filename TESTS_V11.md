@@ -26,3 +26,9 @@ Avant correction : 182 tests, 180 réussis et 2 erreurs Docker API 1.32 < 1.40. 
 - Job frontend arrêté à l'installation Chromium : Playwright 1.59.0 refusait Ubuntu 26.04. Aucun test navigateur n'a été exécuté.
 - Fix ciblé : runs-on: ubuntu-24.04 pour le job frontend, qui dispose de sa propre stack Docker et peut démarrer en parallèle, sans suppression ni tolérance d'échec des checks.
 - Nouvelle exécution GitHub Actions nécessaire pour confirmer le résultat.
+
+
+## 11.0.6 : stabilité des données navigateur
+- [CI 11.0.5](https://github.com/SDINAHET/LOTO_API_v11/actions/runs/52566760121) : Chromium installé sur Ubuntu 24.04 ; 14/18 Playwright. Les quatre échecs concernent la fixture 06/01/2024 : après insertion reconnue par MongoDB, le scraper initial appelle deleteAll et recharge les données FDJ ; GET /api/historique/last6 renvoie donc les tirages de décembre 2026.
+- La planification est désormais conditionnelle, true par défaut. CI principale et docker-compose.ci.yml fixent APP_SCHEDULING_ENABLED=false. Pas de modification des routes, assertions ou données de production. Deux tests de configuration vérifient le paramètre, et une vérification HTTP confirme la fixture avant les tests navigateur.
+- Exécution réelle à confirmer sur GitHub Actions.

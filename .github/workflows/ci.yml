@@ -6,6 +6,8 @@ on:
 
 env:
   COMPOSE_FILE: docker-compose.yml:docker-compose.ci.yml
+  # CI data must not be overwritten by background imports or statistics jobs.
+  APP_SCHEDULING_ENABLED: "false"
   JWT_SECRET: ci-only-not-for-production-0123456789-abcdefghijk
 jobs:
   build:
@@ -353,6 +355,8 @@ jobs:
         run: |
           test "$GITHUB_ACTIONS" = true
           docker compose exec -T mongodb mongosh -u mongo -p mongo --authenticationDatabase admin lotodb < scripts/ci-seed-mongo.js
+          curl --fail --silent --show-error http://localhost:8082/api/historique/last6 | jq -e 'any(.[]; .id == "ci-playwright-draw" and .dateDeTirage == "06/01/2024" and .boule1 == 1 and .numeroChance == 6)'
+          curl --fail --silent --show-error http://localhost:8082/tirage/2024-01-06 -o /tmp/ci-draw.html
 
       - name: 🌐 Start frontend static
         run: |

@@ -1,8 +1,8 @@
 {
-  "version": "11.0.5",
+  "version": "11.0.6",
   "channel": "stable",
   "releaseDate": "2026-12-29",
-  "base": "11.0.4",
+  "base": "11.0.5",
   "changes": [
     "Configuration publique .env sans secrets",
     "Configuration VPS privée séparée",
@@ -10,6 +10,7 @@
     "Correction compatibilité Docker/Testcontainers et validation CI réelle",
     "Playwright : données synthétiques en base CI, tests adaptés aux deux interfaces",
     "Tests d'intégration : fixture historique MongoDB isolée et vérification canonique HTTP 200/404",
-    "CI Playwright sur Ubuntu 24.04 LTS, indépendamment de la suite Maven"
+    "CI Playwright sur Ubuntu 24.04 LTS, indépendamment de la suite Maven",
+    "Planification isolée en CI pour empêcher le scraping FDJ d'écraser les fixtures Playwright"
   ]
 }
