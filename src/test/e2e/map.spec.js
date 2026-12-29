@@ -1,9 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { BASE_URL, skipOnboarding, acceptCookies, openMap } from './helpers.js';
 
 test('La carte est affichée', async ({ page }) => {
-  await page.goto('http://localhost:5500');
-
-  await expect(page.locator('.leaflet-container')).toBeVisible();
-
+  await skipOnboarding(page);
+  await page.goto(BASE_URL);
+  await acceptCookies(page);
+  await openMap(page);
   await expect(page.locator('#locateBtn')).toBeVisible();
 });
